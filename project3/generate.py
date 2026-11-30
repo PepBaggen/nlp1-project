@@ -10,6 +10,9 @@ from transformers import AutoTokenizer, AutoModelForCausalLM, set_seed
 from peft import PeftModel
 from tqdm import tqdm
 
+EMOTIONS = ["joy", "fear", "anger", "sadness", "disgust", "shame", "guilt"]
+
+
 class Generation:
     def __init__(self, model_name: str, device: str, 
                 max_new_tokens: int = 300, use_bf16: bool = True, adapter_path: str = None):
@@ -170,18 +173,13 @@ class Generation:
             grouped.append(generated_strings[start : start + num_return_sequences])
         return generated_tokens, grouped
 
-def parse_generated_string(generated_string: str) -> int:
-    if "A" in generated_string:
-        return 0
-    elif "B" in generated_string:
-        return 1
-    elif "C" in generated_string:
-        return 2
-    elif "D" in generated_string:
-        return 3
-    else:
-        return -1
 
+def parse_generated_string(generated_string: str) -> int:
+    text = generated_string.lower()
+    for i, emo in enumerate(EMOTIONS):
+        if emo in text:
+            return i
+    return -1
 
 if __name__ == "__main__":
     # Parse arguments
@@ -206,9 +204,14 @@ if __name__ == "__main__":
     
     original_model_name = args.model_name.split("-ft")[0]
 
-    instruction = """You are a bot that predicts the category of a news article. 
-            The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-            Just respond with the letter of the category (A/B/C/D)."""
+    # instruction = """You are a bot that predicts the category of a news article. 
+    #         The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
+    #         Just respond with the letter of the category (A/B/C/D)."""
+    instruction = """You are a bot that predicts the emotion in a text.
+        The options are: joy, fear, anger, sadness, disgust, shame, guilt.
+        Just respond with the emotion."""
+
+    
     if args.instruction_type == "few-shot":
         # We use 1 sampled instance from each class from the training set to create the few-shot examples
         examples_folds = {}
@@ -221,12 +224,13 @@ if __name__ == "__main__":
             gold_labels = [x[1] for x in examples]
             unique_labels = list(set(gold_labels))
             # Match instruction / user turn / fine-tuning: Answer: + letter A/B/C/D
-            map_label_to_letter = {0: "A", 1: "B", 2: "C", 3: "D"}
+            # map_label_to_letter = {0: "A", 1: "B", 2: "C", 3: "D"}
             for l in unique_labels:
                 index_for_class = [i for i, x in enumerate(gold_labels) if x == l]   
                 chosen_index = random.sample(index_for_class, args.num_examples_per_class)
-                letter = map_label_to_letter[l]
-                examples_text += f"Input: {examples[chosen_index[0]][0]}\nAnswer: {letter}\n"
+                emotion = EMOTIONS[l]
+                for idx in chosen_index:
+                    examples_text += f"Input: {examples[idx][0]}\nAnswer: {emotion}\n"
             
             examples_folds[fold] = instruction + examples_text
             print(examples_folds)
