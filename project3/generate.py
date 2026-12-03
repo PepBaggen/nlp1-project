@@ -32,10 +32,14 @@ class Generation:
         
         if model_name == "llama-3b-instruct":
             mid = "meta-llama/Llama-3.2-3B-Instruct"
+        elif model_name == "llama-1b-instruct":
+            mid = "meta-llama/Llama-3.2-1B-Instruct"
         elif model_name == "qwen-0.5b-instruct":
             mid = "Qwen/Qwen2.5-0.5B-Instruct"
         elif model_name == "qwen-0.5b-instruct-ft-lora":
             mid = "Qwen/Qwen2.5-0.5B-Instruct"
+        elif model_name == "llama-1b-instruct":
+            mid = "meta-llama/Llama-3.2-1B-Instruct"
         else:
             raise ValueError(f"Model {model_name} not found")
 

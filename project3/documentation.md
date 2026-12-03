@@ -20,16 +20,70 @@ Opdracht en tutorial staan in `part3/` (komt van de course-repo, daar niets in a
 
 ## (1) 0-shot en few-shot prompting
 
-- Model en waarom:
-- Framing (label genereren / meerkeuze / anders):
-- Effect van de instructie:
-- Effect van aantal, volgorde en keuze van de voorbeelden:
-- Effect van sampling-parameters:
+### Keuzes en waarom
+
+- **Model: Qwen2.5-0.5B-Instruct.** Klein en snel, en het model uit de tutorial. Instruct-versie, zodat het een instructie volgt.
+- **Framing: label genereren.** De prompt noemt de 7 emoties en vraagt alleen de emotie terug.
+- **Parser: streng.** Het antwoord telt als het eerste emotiewoord dat erin staat. Geen van de 7 labels in het antwoord (bv. "sad") telt als fout, want de taak is één van de 7 labels noemen.
+- **Metriek: accuracy**, gemiddelde ± std over de 5 folds, net als in project 1 en 2.
+- **Testopzet:** eerst verkend in `notebooks/project3.ipynb` op 100 teksten, daarna dezelfde keuzes volledig gedraaid op alle 5 folds (6012 teksten) op Modal (`project3/full_eval.py`, `project3/modal_run.py`). Startpunt: Qwen, simpele instructie, 0-shot, greedy. Elke test verandert één ding.
+
+### Resultaten
+
+**1.3 Instructie**
+
+| Instructie | Accuracy |
+|---|---|
+| **baseline** (simpele instructie) | **0,415 ± 0,012** |
+| definitions (uitleg per emotie) | 0,406 ± 0,013 |
+| expert_role ("expert psychologist") | 0,373 ± 0,013 |
+| other_language (Nederlands) | 0,370 ± 0,016 |
+| opties in andere volgorde (4 varianten) | 0,333 – 0,367 |
+| no_role (zonder "You are a bot...") | 0,318 ± 0,019 |
+
+De simpele instructie werkt het best. Andere volgorde van de opties of de rolzin weglaten kost tot 0,10.
+
+**1.4 Voorbeelden (few-shot)**
+
+| Voorbeelden per emotie | Accuracy |
+|---|---|
+| 0 | 0,415 ± 0,012 |
+| 1 | 0,449 ± 0,018 |
+| 2 | 0,423 ± 0,016 |
+| **4** | **0,465 ± 0,013** |
+| 8 | 0,463 ± 0,007 |
+
+4 voorbeelden per emotie geeft +0,05. Meer helpt niet. Voorbeelden komen uit het trainingsdeel van de fold, nooit uit de geteste teksten.
+
+**1.5 Sampling**
+
+| Setting | Accuracy |
+|---|---|
+| greedy | 0,415 ± 0,012 |
+| temperature 0,3 / 0,7 / 1,0 / 1,5 | 0,414 / 0,393 / 0,366 / 0,308 |
+| top_p 0,3 / 0,7 | 0,420 / 0,397 |
+
+Hogere temperature maakt het slechter. Lage temperature of lage top_p scoort gelijk aan greedy (verschil binnen de std), dus greedy is de simpelste goede keuze.
+
+**1.6 Ander model**
+
+| Model | Accuracy |
+|---|---|
+| Qwen2.5-0.5B-Instruct | 0,415 ± 0,012 |
+| **Llama-3.2-1B-Instruct** | **0,471 ± 0,018** |
+
+Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 5 folds. Wel is het 2× zo groot.
+
+### Conclusie
+
+- Beste keuzes: simpele instructie, 4 voorbeelden per emotie, greedy. Llama 1B is beter dan Qwen 0,5B.
+- Llama 0-shot (0,471) en Qwen met 4 voorbeelden (0,465) zijn even goed: het verschil valt binnen de std en wisselt per fold. Llama met 4 voorbeelden is niet getest.
+- Beste resultaat: rond 0,47 accuracy. Project 2 haalde 0,599, dus prompting van een klein model is duidelijk slechter.
 
 ## (2) Fine-tuning
 
 - Methode en waarom (intuïtief: waarom is dit goedkoper?):
-- Onderzochte hyperparameters, effect op resources en op F1, gekozen trade-off:
+- Onderzochte hyperparameters, effect op resources en op accuracy, gekozen trade-off:
 
 ## (3) Vergelijkingen
 
