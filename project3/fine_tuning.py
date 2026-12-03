@@ -10,7 +10,7 @@ from transformers import AutoTokenizer,AutoModelForCausalLM, DataCollatorForLang
 from peft import LoraConfig, get_peft_model
 from trl import SFTConfig, SFTTrainer
 
-EMOTIONS = ["joy", "fear", "anger", "sadness", "disgust", "shame", "guilt"]
+from prompts import EMOTIONS, INSTRUCTION
 
 class FineTuning:
     def __init__(self, device: str, model_name: str, use_bf16: bool):
@@ -80,14 +80,10 @@ class FineTuning:
         self.model.print_trainable_parameters()
 
     def _create_text_from_example(self, example):
-      instruction = """You are a bot that predicts the emotion in a text.
-      The options are: joy, fear, anger, sadness, disgust, shame, guilt.
-      Just respond with the emotion.\n\n"""
-
       topic = EMOTIONS[example[1]]   
 
       instance = f"Input: {example[0]}\nAnswer:"
-      datapoint = [{"role": "system", "content": f"{instruction}"},
+      datapoint = [{"role": "system", "content": f"{INSTRUCTION}"},
                   {"role": "user", "content": instance},
                   {"role": "assistant", "content": topic}]
 
@@ -164,6 +160,7 @@ if __name__ == "__main__":
 
     # Parse arguments
     args = argparse.ArgumentParser()
+
     args.add_argument("--fold", type=int, default=None)
     args.add_argument("--device", type=str, default="cuda")
     args.add_argument("--model_name", type=str, default="qwen-0.5b-instruct")
@@ -175,10 +172,10 @@ if __name__ == "__main__":
     args.add_argument("--per_device_train_batch_size", type=int, default=64)
     args.add_argument("--per_device_eval_batch_size", type=int, default=64)
     args.add_argument("--learning_rate", type=float, default=2e-4)
-    args.add_argument("--logging_steps", type=int, default=1000)
+    args.add_argument("--logging_steps", type=int, default=5)
     args.add_argument("--save_strategy", type=str, default="epoch")
     args.add_argument("--report_to", type=str, default="none")
-    args.add_argument("--eval_steps", type=int, default=1000)
+    args.add_argument("--eval_steps", type=int, default=15)
     args.add_argument("--eval_strategy", type=str, default="steps")
     args.add_argument("--save_steps", type=int, default=1000)
     args.add_argument("--r", type=int, default=8)
@@ -187,7 +184,12 @@ if __name__ == "__main__":
     args.add_argument("--target_modules", nargs="+", default=["q_proj", "k_proj", "v_proj", "o_proj"])
     args.add_argument("--bias", type=str, default="none")
     args.add_argument("--task_type", type=str, default="CAUSAL_LM")
+    args.add_argument("--run_tag", type=str, default=None)
     args = args.parse_args()
+
+    if args.run_tag is None:
+        args.run_tag = f"r{args.r}_a{args.lora_alpha}_lr{args.learning_rate:g}_ep{args.num_train_epochs}_s{args.seed}"
+    args.output_dir = os.path.join(args.output_dir, args.run_tag)
 
     random.seed(args.seed)
 

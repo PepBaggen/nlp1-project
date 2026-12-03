@@ -127,7 +127,7 @@ class Generation:
             )
         return self._decode_new_tokens(outputs, input_ids.shape[-1])
 
-    def generate_samples(self, question: str, instruction: str, num_return_sequences: int = 1, seed: int = 42, 
+    def generate_samples(self, question: str, instruction: str, num_return_sequences: int = 1, seed: int = 0, 
                          temperature: float = 1.0, top_p: float = 1.0):
         generated_tokens, generated_strings = self.generate_samples_batch(
             [question],
@@ -144,7 +144,7 @@ class Generation:
         questions: list,
         instruction: str,
         num_return_sequences: int = 1,
-        seed: int = 42,
+        seed: int = 0,
         temperature: float = 1.0,
         top_p: float = 1.0,
     ):
@@ -198,6 +198,7 @@ if __name__ == "__main__":
     args.add_argument("--adapter_path", type=str, default=None)
     args.add_argument("--num_examples_per_class", type=int, default=1)
     args.add_argument("--batch_size", type=int, default=16)
+    args.add_argument("--run_tag", type=str, default="")
     args = args.parse_args()
 
     random.seed(args.seed)
@@ -208,12 +209,14 @@ if __name__ == "__main__":
     
     original_model_name = args.model_name.split("-ft")[0]
 
-    # instruction = """You are a bot that predicts the category of a news article. 
-    #         The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
-    #         Just respond with the letter of the category (A/B/C/D)."""
-    instruction = """You are a bot that predicts the emotion in a text.
-        The options are: joy, fear, anger, sadness, disgust, shame, guilt.
-        Just respond with the emotion."""
+    # # instruction = """You are a bot that predicts the category of a news article. 
+    # #         The options are: (A) World, (B) Sports, (C) Business, (D) Science/Technology. 
+    # #         Just respond with the letter of the category (A/B/C/D)."""
+    # instruction = """You are a bot that predicts the emotion in a text.
+    #     The options are: joy, fear, anger, sadness, disgust, shame, guilt.
+    #     Just respond with the emotion."""
+    from prompts import INSTRUCTION
+    instruction = INSTRUCTION
 
     
     if args.instruction_type == "few-shot":
@@ -297,7 +300,9 @@ if __name__ == "__main__":
                     )
         
         #Save the predictions for fold
-        with open(os.path.join(args.output_path, f"{args.model_name}_{args.instruction_type}_{fold}.json"), "w") as f:
+        tag = f"_{args.run_tag}" if args.run_tag else ""
+        fname = f"{args.model_name}{tag}_{args.instruction_type}_{fold}.json"
+        with open(os.path.join(args.output_path, fname), "w") as f:
             # JSON keys must be strings
             json.dump({str(k): v for k, v in save_data_dict[fold].items()}, f, indent=4)
 

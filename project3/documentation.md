@@ -103,4 +103,13 @@ Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 
 
 ## Extra mile (optioneel)
 
--
+
+
+## Trainen op GPU
+
+Concreet aangeraden volgorde:
+
+- install_env → fine-tune → de drie generate-scripts (0-shot, few-shot, ft). Dat geeft je de ruggengraat voor secties 1–3.
+- Daarna, goedkoop: ablaties op 1 fold — bijv. twee instructie-varianten, --num_examples_per_class 1/3/5, een paar temperaturen. - Antwoordt de "does X affect performance?"-vragen uit punt 1.
+- Fine-tune-hyperparams (punt 2): varieer een paar (bijv. LoRA-rank r=8 vs 16, learning rate) op 1 fold — geen volledige grid.
+- Robuustheid (punt 4): OOD + paraphrases, die je getrainde modellen hergebruiken. Hier heb je wél nog nieuwe data/scripts nodig.
