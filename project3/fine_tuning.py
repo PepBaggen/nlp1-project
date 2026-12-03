@@ -125,12 +125,10 @@ class FineTuning:
         tokenized_training_dataset = tokenized_training_dataset.with_format("torch")
         tokenized_validation_dataset = tokenized_validation_dataset.with_format("torch")
 
-        # Create the data collator
-        data_collator = DataCollatorForLanguageModeling(tokenizer=self.tokenizer, mlm=False)
-
-        # Train the LoRA adapter
-        trainer = SFTTrainer(model=self.model, args=self.training_args, train_dataset=tokenized_training_dataset, 
-                            eval_dataset=tokenized_validation_dataset, data_collator=data_collator, processing_class=self.tokenizer)
+        # Train the LoRA adapter. No custom data collator: TRL >= 1.x adds a `labels` column itself,
+        # which transformers' DataCollatorForLanguageModeling cannot pad; SFTTrainer's own collator can.
+        trainer = SFTTrainer(model=self.model, args=self.training_args, train_dataset=tokenized_training_dataset,
+                            eval_dataset=tokenized_validation_dataset, processing_class=self.tokenizer)
 
         trainer.train()
 
