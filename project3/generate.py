@@ -325,8 +325,10 @@ if __name__ == "__main__":
         if torch.cuda.is_available():
             torch.cuda.empty_cache()
 
-    if "paraphrases" in args.input_path:
-        #For the purposes of the paraphrasing analysis experiment
+    if not isinstance(sets[0], dict):
+        # Old course layout: a flat list [(text, label), ...] (part3 paraphrases), fold taken from the path.
+        # All project3 pickles (CV folds, enISEAR, project3/paraphrase.py output) use the fold layout
+        # [{fold: {"training", "validation"}}] and go through the regular branch below.
         fold = args.input_path.split("/")[-2]
         
         # Initialize generation (use fold from input path, same as predictions key)
