@@ -94,6 +94,41 @@ Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 
 ## (4) Wat kunnen LLMs wat eerdere modellen niet kunnen?
 
 - Domain shift (OOD-data: bron, keuze, kwaliteit):
+
+### Domain shift: enISEAR
+
+- **Data:** enISEAR. 1001 Engelse gebeurtenisbeschrijvingen, 143 per emotie, met dezelfde 7 labels als ISEAR. 
+- **Hoe verzameld:** deelnemers kregen een emotie en vulden "I felt [EMOTIE] when/because ..." aan. In de vrijgegeven tekst is het emotiewoord vervangen door "...".
+- **Validators:** elke tekst is daarna door 5 andere deelnemers gelezen, zonder emotiewoord, met de vraag welke emotie het was. Dit bestaat alleen in enISEAR; ISEAR heeft alleen het label van de schrijver zelf.
+- **Wat verschuift t.o.v. ISEAR:**
+  - tijd (jaren '90 → 2018)
+  - populatie (studenten uit 37 landen → Britse crowdworkers)
+  - vorm (vrije beschrijving → vast sjabloon met gemaskeerd emotiewoord)
+  
+  Taak, labels en teksttype blijven gelijk, dus dit is een milde ("near-OOD") shift.
+
+- **Kwaliteit van de data:** de meerderheid van de validators koos in 79,6% van de teksten het label. Per klasse: joy 100%, disgust 60%, shame 45%. Er is dus labelruis, en ~0,80 is een realistisch menselijk plafond.
+
+- **Sjabloon als extra verandering:** "I felt ... when" komt in ISEAR niet voor. Daarom testen we twee varianten: `ood_enisear` (tekst zoals vrijgegeven) en `ood_enisear_clean` (sjabloon aan het begin weggehaald).
+
+- **Waarom interessant voor LLM vs. project 1/2:** 23,5% van de ISEAR-teksten bevat het eigen emotiewoord (bv. "angry"). In enISEAR is dat woord gemaskeerd, dus modellen die op trefwoorden leunen, zouden hier extra moeten dalen.
+
+- **Opzet:**
+  - Testset = heel enISEAR, voor elke fold.
+  - Few-shot-voorbeelden komen uit de ISEAR-training. Geen enkel model ziet dus enISEAR vóór de test.
+  - LoRA: elke fold-adapter wordt op enISEAR getest (5 metingen).
+  - Basismodel 0-shot: 1 run, want greedy decoding en dezelfde testset geven elke fold hetzelfde resultaat.
+  - Script: `project3/generate-ood.sh`.
+
+- **Analyse:**
+  - accuracy/macro-F1 in-domain vs. enISEAR, voor alle aanpakken
+  - raw vs. clean
+  - per klasse
+  - ook op de 797 teksten waar validators het met het label eens waren (`data/ood_enisear_meta.csv`)
+  
+- **Resultaten:** (nog in te vullen)
+
+
 - Parafrases (methode, gecheckt?, effect):
 - Eigen stresstest (welke, waarom, hoe, resultaat):
 
