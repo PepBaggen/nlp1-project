@@ -8,8 +8,8 @@
 #SBATCH --output=slurm_%x_%j.out
 
 # Voorspellingen op fold 0: originele teksten en DIPPER-parafrases, voor drie aanpakken.
-# Draai eerst project3/paraphrase.sh.
-# Gebruik: sbatch -J gen_para project3/generate-paraphrases.sh [lora-tag, standaard r32]
+# Draai eerst project3/scripts/paraphrase.sh.
+# Gebruik: sbatch -J gen_para project3/scripts/generate-paraphrases.sh [lora-tag, standaard r32]
 
 module purge
 module load 2025
@@ -27,15 +27,15 @@ for SET in original paraphrased; do
   OUT="project3/predictions/paraphrases/$SET"
 
   # Basismodel 0-shot
-  python3 project3/generate.py --fold 0 --instruction_type 0-shot \
+  python3 project3/utils/generate.py --fold 0 --instruction_type 0-shot \
     --model_name qwen-0.5b-instruct --input_path $DATA --output_path $OUT
 
   # Basismodel few-shot (zelfde seed en zelfde ISEAR-training, dus dezelfde voorbeelden voor beide sets)
-  python3 project3/generate.py --fold 0 --instruction_type few-shot --num_examples_per_class $K \
+  python3 project3/utils/generate.py --fold 0 --instruction_type few-shot --num_examples_per_class $K \
     --model_name qwen-0.5b-instruct --input_path $DATA --output_path $OUT
 
   # LoRA (adapter van fold 0)
-  python3 project3/generate.py --fold 0 --instruction_type 0-shot \
+  python3 project3/utils/generate.py --fold 0 --instruction_type 0-shot \
     --model_name qwen-0.5b-instruct-ft-lora --input_path $DATA --output_path $OUT \
     --adapter_path project3/lora-models/$TAG --run_tag $TAG
 done

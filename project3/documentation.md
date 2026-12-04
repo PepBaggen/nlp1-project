@@ -26,7 +26,7 @@ Opdracht en tutorial staan in `part3/` (komt van de course-repo, daar niets in a
 - **Framing: label genereren.** De prompt noemt de 7 emoties en vraagt alleen de emotie terug.
 - **Parser: streng.** Het antwoord telt als het eerste emotiewoord dat erin staat. Geen van de 7 labels in het antwoord (bv. "sad") telt als fout, want de taak is één van de 7 labels noemen.
 - **Metriek: accuracy**, gemiddelde ± std over de 5 folds, net als in project 1 en 2.
-- **Testopzet:** eerst verkend in `notebooks/project3.ipynb` op 100 teksten, daarna dezelfde keuzes volledig gedraaid op alle 5 folds (6012 teksten) op Modal (`project3/full_eval.py`, `project3/modal_run.py`). Startpunt: Qwen, simpele instructie, 0-shot, greedy. Elke test verandert één ding.
+- **Testopzet:** eerst verkend in `notebooks/project3.ipynb` op 100 teksten, daarna dezelfde keuzes volledig gedraaid op alle 5 folds (6012 teksten) op Modal (`project3/utils/full_eval.py`, `project3/utils/modal_run.py`). Startpunt: Qwen, simpele instructie, 0-shot, greedy. Elke test verandert één ding.
 
 ### Resultaten
 
@@ -118,7 +118,7 @@ Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 
   - Few-shot-voorbeelden komen uit de ISEAR-training. Geen enkel model ziet dus enISEAR vóór de test.
   - LoRA: elke fold-adapter wordt op enISEAR getest (5 metingen).
   - Basismodel 0-shot: 1 run, want greedy decoding en dezelfde testset geven elke fold hetzelfde resultaat.
-  - Script: `project3/generate-ood.sh`.
+  - Script: `project3/scripts/generate-ood.sh`.
 
 - **Analyse:**
   - accuracy/macro-F1 in-domain vs. enISEAR, voor alle aanpakken

@@ -1,6 +1,6 @@
 """
 Run the project 3 prompting experiments (notebook questions 1.3 to 1.6) at full size on Modal GPUs,
-one container per configuration. The configurations and the evaluation live in project3/full_eval.py;
+one container per configuration. The configurations and the evaluation live in project3/utils/full_eval.py;
 they are the exact choices from notebooks/project3.ipynb, but scored on all 5 CV folds (~6000 texts)
 instead of 100 texts.
 
@@ -12,17 +12,17 @@ One-time setup (Llama 3.2 is gated, so the containers need your Hugging Face tok
     modal secret create huggingface HF_TOKEN=<your token from huggingface.co/settings/tokens>
 
 Usage (from the repo root):
-    modal run project3/modal_run.py --dry                  # list what would run
-    modal run project3/modal_run.py --limit 20             # smoke test: 20 texts per fold, cheap
-    modal run project3/modal_run.py                        # everything
-    modal run project3/modal_run.py --only instr           # only configs whose name contains "instr"
+    modal run project3/utils/modal_run.py --dry                  # list what would run
+    modal run project3/utils/modal_run.py --limit 20             # smoke test: 20 texts per fold, cheap
+    modal run project3/utils/modal_run.py                        # everything
+    modal run project3/utils/modal_run.py --only instr           # only configs whose name contains "instr"
 """
 import json
 from pathlib import Path
 
 import modal
 
-ROOT = Path(__file__).resolve().parent.parent
+ROOT = Path(__file__).resolve().parent.parent.parent
 OUT_DIR = ROOT / "results" / "project3" / "modal"
 
 image = (
@@ -32,7 +32,7 @@ image = (
     .add_local_dir(ROOT / "part1", "/root/part1", ignore=["*.ipynb", "__pycache__", "results"])
     .add_local_dir(ROOT / "project1", "/root/project1", ignore=["*.pptx", "__pycache__"])
     .add_local_dir(ROOT / "project3", "/root/project3",
-                   ignore=["*.ipynb", "__pycache__", "predictions", "lora-models", "*.sh"])
+                   ignore=["*.ipynb", "__pycache__", "predictions", "lora-models", "logs", "scripts"])
 )
 cache = modal.Volume.from_name("nlp1-hf-cache", create_if_missing=True)
 app = modal.App("nlp1-project3", image=image)
@@ -41,7 +41,7 @@ app = modal.App("nlp1-project3", image=image)
 @app.function(gpu="L4", timeout=3 * 60 * 60, volumes={"/cache": cache},
               secrets=[modal.Secret.from_name("huggingface")])
 def run_config(name, cfg, limit=0):
-    from project3.full_eval import evaluate
+    from project3.utils.full_eval import evaluate
     result = evaluate(name, cfg, device="cuda", limit=limit or None)
     cache.commit()
     return result
@@ -51,7 +51,7 @@ def run_config(name, cfg, limit=0):
 def main(only: str = "", dry: bool = False, limit: int = 0):
     import sys
     sys.path.insert(0, str(ROOT))
-    from project3.full_eval import CONFIGS
+    from project3.utils.full_eval import CONFIGS
 
     todo = {n: c for n, c in CONFIGS.items() if only in n}
     print(f"{len(todo)} configs:", ", ".join(todo))

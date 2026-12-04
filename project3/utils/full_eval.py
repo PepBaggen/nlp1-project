@@ -8,8 +8,8 @@ setting is scored on the full train split (about 6000 texts, each text once, in 
 
 It has no Modal code, so it also runs locally for a quick check:
     cd notebooks && ../.venv/bin/python -c "import sys; sys.path.append('..'); \
-        from project3.full_eval import CONFIGS, evaluate; print(evaluate('instr-baseline', CONFIGS['instr-baseline'], device='mps', limit=5))"
-Modal runs it through project3/modal_run.py.
+        from project3.utils.full_eval import CONFIGS, evaluate; print(evaluate('instr-baseline', CONFIGS['instr-baseline'], device='mps', limit=5))"
+Modal runs it through project3/utils/modal_run.py.
 """
 import pickle
 import random
@@ -17,7 +17,7 @@ from collections import Counter
 from pathlib import Path
 
 EMOTIONS = ["joy", "fear", "anger", "sadness", "disgust", "shame", "guilt"]
-CV_PICKLE = Path(__file__).resolve().parent / "data" / "cross_validation_sets.pkl"
+CV_PICKLE = Path(__file__).resolve().parent.parent / "data" / "cross_validation_sets.pkl"
 
 # ---------------------------------------------------------------------------------------------
 # 1.3 instructions: copied exactly from the 1.3 cell of notebooks/project3.ipynb.
@@ -115,7 +115,7 @@ def few_shot_instruction(instruction, training, amount):
 def evaluate(name, cfg, device="cuda", limit=None, batch_size=64, gen=None):
     """Score one configuration on every fold (and every seed when sampling). Returns a JSON-able dict."""
     from sklearn.metrics import accuracy_score, f1_score
-    from project3.generate import Generation
+    from project3.utils.generate import Generation
 
     with open(CV_PICKLE, "rb") as f:
         folds = pickle.load(f)[0]

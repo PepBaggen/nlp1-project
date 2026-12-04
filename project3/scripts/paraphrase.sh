@@ -8,7 +8,7 @@
 #SBATCH --output=slurm_%x_%j.out
 
 # Parafraseert 100 teksten per emotie (700 in totaal) uit de validatie van fold 0 met DIPPER (T5-XXL, 11B).
-# Gebruik: sbatch -J paraphrase project3/paraphrase.sh
+# Gebruik: sbatch -J paraphrase project3/scripts/paraphrase.sh
 
 module purge
 module load 2025
@@ -18,7 +18,7 @@ cd $HOME/nlp1-project/
 
 python3 -c "import nltk; nltk.download('punkt_tab', quiet=True)"
 
-python3 project3/paraphrase.py \
+python3 project3/utils/paraphrase.py \
   --fold 0 \
   --input_path project3/data/cross_validation_sets.pkl \
   --output_path project3/data/paraphrases \

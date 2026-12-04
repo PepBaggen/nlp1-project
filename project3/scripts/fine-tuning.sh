@@ -8,8 +8,8 @@
 #SBATCH --output=slurm_%x_%j.out
 
 # Eén LoRA-configuratie: trainen op alle 5 folds, daarna voorspellen.
-# Gebruik:  sbatch -J <tag> project3/fine-tuning.sh <tag> [extra fine_tuning.py-argumenten]
-# Voorbeeld: sbatch -J r32 project3/fine-tuning.sh r32 --r 32 --lora_alpha 64
+# Gebruik:  sbatch -J <tag> project3/scripts/fine-tuning.sh <tag> [extra fine_tuning.py-argumenten]
+# Voorbeeld: sbatch -J r32 project3/scripts/fine-tuning.sh r32 --r 32 --lora_alpha 64
 
 module purge
 module load 2025
@@ -27,7 +27,7 @@ nvidia-smi --query-gpu=timestamp,memory.used,utilization.gpu --format=csv -l 2 \
   > project3/lora-models/gpu_${TAG}.csv &
 SMI=$!
 
-python3 project3/fine_tuning.py \
+python3 project3/utils/fine_tuning.py \
   --model_name qwen-0.5b-instruct \
   --input_path $DATA \
   --output_dir project3/lora-models \
@@ -37,7 +37,7 @@ python3 project3/fine_tuning.py \
 
 kill $SMI
 
-python3 project3/generate.py \
+python3 project3/utils/generate.py \
   --instruction_type 0-shot \
   --model_name qwen-0.5b-instruct-ft-lora \
   --input_path $DATA \

@@ -27,7 +27,7 @@ from prompts import EMOTIONS
 
 URL = "https://www.ims.uni-stuttgart.de/documents/ressourcen/korpora/emotions/deISEARenISEAR.zip"
 HERE = os.path.dirname(os.path.abspath(__file__))
-DATA_DIR = os.path.join(HERE, "data")
+DATA_DIR = os.path.join(os.path.dirname(HERE), "data")
 
 
 def load_enisear() -> pd.DataFrame:

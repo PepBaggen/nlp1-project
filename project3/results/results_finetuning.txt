@@ -1,0 +1,35 @@
+LoRA fine-tuning resultaten — Qwen2.5-0.5B-Instruct op ISEAR
+Gegenereerd door summarize_results.py op 2026-12-04
+
+Evaluatie: 5-fold CV (cross_validation_sets.pkl), 0-shot prompt, greedy decoding.
+accuracy / macro-F1 = gemiddelde ± std over folds. invalid = antwoorden zonder geldige emotie (alle folds).
+train_s/fold = train_runtime uit de Trainer (zonder laden/voorspellen). peak_GPU = max nvidia-smi tijdens training.
+final_eval_loss telt ook alle prompttokens mee (loss over de hele sequentie), dus alleen onderling vergelijken.
+trainer_seed: fine_tuning.py geeft --seed niet door aan de Trainer, dus alle runs gebruikten seed 42.
+
+== Resultaten (gesorteerd op accuracy) ==
+     run  folds      accuracy      macro_F1  invalid  trainable_params  train_s/fold  peak_GPU_GiB  final_eval_loss
+     r32      5 0.573 ± 0.008 0.566 ± 0.005        0 4,325,376 (0.87%)          38.0           5.4            1.009
+baseline      5 0.498 ± 0.006 0.493 ± 0.008        0 1,081,344 (0.22%)          39.6           5.3            1.043
+  lr5e-5      5 0.477 ± 0.011 0.470 ± 0.011        5 1,081,344 (0.22%)          38.1           5.3            1.786
+      r2      5 0.457 ± 0.011 0.453 ± 0.011        9   270,336 (0.05%)          38.5           5.3            1.234
+
+== Configuratie per run ==
+     run  r  alpha modules      lr  epochs  batch  trainer_seed
+     r32 32     64 k,o,q,v 0.00020       1     64            42
+baseline  8     16 k,o,q,v 0.00020       1     64            42
+  lr5e-5  8     16 k,o,q,v 0.00005       1     64            42
+      r2  2      4 k,o,q,v 0.00020       1     64            42
+
+== F1 per emotie (alle folds samen) ==
+           joy  fear  anger  sadness  disgust  shame  guilt
+r32       0.89  0.66   0.45     0.68     0.42   0.40   0.47
+baseline  0.86  0.43   0.42     0.59     0.37   0.37   0.41
+lr5e-5    0.84  0.36   0.40     0.56     0.37   0.39   0.38
+r2        0.83  0.34   0.37     0.54     0.37   0.37   0.35
+
+== Referentie (accuracy) ==
+  Qwen2.5-0.5B 0-shot, no fine-tuning (full_eval.py): 0.415 ± 0.012
+  Project 2 best: emb-lstm-fasttext300 (frozen): 0.599 ± 0.021
+  Project 2: embed-and-pool GloVe 50d: 0.555 ± 0.020
+  Project 1: ~0.55

@@ -327,7 +327,7 @@ if __name__ == "__main__":
 
     if not isinstance(sets[0], dict):
         # Old course layout: a flat list [(text, label), ...] (part3 paraphrases), fold taken from the path.
-        # All project3 pickles (CV folds, enISEAR, project3/paraphrase.py output) use the fold layout
+        # All project3 pickles (CV folds, enISEAR, project3/utils/paraphrase.py output) use the fold layout
         # [{fold: {"training", "validation"}}] and go through the regular branch below.
         fold = args.input_path.split("/")[-2]
         

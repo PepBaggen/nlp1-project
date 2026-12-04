@@ -1,0 +1,76 @@
+Domain shift: ISEAR -> enISEAR (Troiano et al., 2019) — Qwen2.5-0.5B-Instruct
+Gegenereerd door summarize_results.py op 2026-12-04
+
+enISEAR: 1001 teksten, 143 per emotie. raw = 'I felt ... when ...', clean = sjabloon aan het begin weggehaald.
+Few-shot voorbeelden komen uit de ISEAR-training van elke fold; LoRA: elke fold-adapter getest op heel enISEAR.
+base 0-shot is 1 run (greedy, voor elke fold identiek), de andere zijn 5 runs (gemiddelde ± std).
+
+Kolommen:
+  ISEAR_acc      in-domain accuracy (base: full_eval.py, LoRA: predictions/ft)
+  verschil       enISEAR_acc - ISEAR_acc
+  acc_eens(797)  accuracy op de 797 teksten waar de meerderheid van 5 menselijke validators het label koos
+  acc_vs_mensen  hoe vaak het model hetzelfde kiest als de meerderheid van de validators
+  Let op: few-shot in full_eval.py pakt de eerste 4 voorbeelden per emotie, generate.py kiest ze willekeurig
+  (en een iets ander kopje). Het ISEAR-getal voor few-shot is dus niet exact dezelfde opzet.
+
+== Accuracy in-domain vs. enISEAR ==
+                  aanpak variant  runs     ISEAR_acc   enISEAR_acc verschil      macro_F1 acc_eens(797) acc_vs_mensen  invalid
+             base 0-shot     raw     1 0.415 ± 0.012 0.292 (1 run)   -0.123 0.241 (1 run)         0.271         0.233        0
+base few-shot (4/emotie)     raw     5 0.465 ± 0.013 0.322 ± 0.017   -0.143 0.271 ± 0.018         0.358         0.323       10
+                LoRA r32     raw     5 0.573 ± 0.008 0.428 ± 0.008   -0.145 0.391 ± 0.013         0.480         0.431        5
+             base 0-shot   clean     1 0.415 ± 0.012 0.315 (1 run)   -0.100 0.285 (1 run)         0.319         0.271        0
+base few-shot (4/emotie)   clean     5 0.465 ± 0.013 0.362 ± 0.014   -0.103 0.306 ± 0.015         0.408         0.368        5
+                LoRA r32   clean     5 0.573 ± 0.008 0.463 ± 0.017   -0.110 0.446 ± 0.017         0.536         0.488        0
+
+Menselijk plafond: meerderheid validators = label in 0.796 van de teksten.
+Per emotie: joy 1.00, fear 0.87, anger 0.85, sadness 0.92, disgust 0.60, shame 0.45, guilt 0.87
+
+== F1 per emotie op enISEAR ==
+                                   joy  fear  anger  sadness  disgust  shame  guilt
+base 0-shot [raw]                 0.85  0.03   0.04     0.29     0.15   0.29   0.04
+base few-shot (4/emotie) [raw]    0.77  0.11   0.04     0.43     0.27   0.23   0.09
+LoRA r32 [raw]                    0.88  0.47   0.13     0.57     0.16   0.28   0.26
+base 0-shot [clean]               0.86  0.06   0.10     0.44     0.24   0.26   0.04
+base few-shot (4/emotie) [clean]  0.85  0.13   0.09     0.47     0.31   0.23   0.10
+LoRA r32 [clean]                  0.88  0.53   0.29     0.62     0.27   0.21   0.33
+
+== Verdeling van voorspellingen (aandeel; echte verdeling is 0.14 per emotie) ==
+                                   joy  fear  anger  sadness  disgust  shame  guilt
+base 0-shot [raw]                 0.12  0.01   0.00     0.06     0.06   0.75   0.00
+base few-shot (4/emotie) [raw]    0.10  0.04   0.01     0.42     0.23   0.16   0.03
+LoRA r32 [raw]                    0.16  0.17   0.03     0.23     0.06   0.28   0.07
+base 0-shot [clean]               0.14  0.02   0.04     0.09     0.22   0.49   0.00
+base few-shot (4/emotie) [clean]  0.13  0.03   0.03     0.39     0.26   0.11   0.04
+LoRA r32 [clean]                  0.16  0.15   0.10     0.20     0.10   0.15   0.13
+
+== Confusion matrix base 0-shot [raw], alle runs opgeteld (rij = echt, kolom = voorspeld) ==
+              joy  fear  anger  sadness  disgust  shame  guilt
+echt joy      112     0      0       12        1     18      0
+echt fear       3     2      0        3        4    131      0
+echt anger      0     1      3        0       20    119      0
+echt sadness    1     0      0       29        5    108      0
+echt disgust    1     2      1        1       15    123      0
+echt shame      1     1      0        4        9    128      0
+echt guilt      1     0      0        9        6    124      3
+
+== Confusion matrix base few-shot (4/emotie) [raw], alle runs opgeteld (rij = echt, kolom = voorspeld) ==
+              joy  fear  anger  sadness  disgust  shame  guilt
+echt joy      472     1      1      227        2      4      4
+echt fear      12    49      4      357      102    178     13
+echt anger      2    18     14      155      329    153     40
+echt sadness    5    10      2      615       30     43     10
+echt disgust    4    78     10      155      252    191     25
+echt shame      7    15      5      226      261    172     27
+echt guilt      6    16      6      387      197     63     40
+
+== Confusion matrix LoRA r32 [raw], alle runs opgeteld (rij = echt, kolom = voorspeld) ==
+              joy  fear  anger  sadness  disgust  shame  guilt
+echt joy      674    10      0       23        3      0      5
+echt fear      39   367     12      136       11    139     11
+echt anger      6   109     57       69       76    333     65
+echt sadness   24    35      0      527       17    106      6
+echt disgust   21   154     17       41       77    359     46
+echt shame     30   107     27      103       52    299     92
+echt guilt     29    58     20      239       42    187    140
+
+Nog niet gedaan: project 1 en 2 op enISEAR (nodig voor de vergelijking in vraag 4).
