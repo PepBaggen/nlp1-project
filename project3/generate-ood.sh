@@ -27,7 +27,7 @@ python3 project3/generate.py --fold 0 --instruction_type 0-shot \
   --model_name qwen-0.5b-instruct --input_path $DATA --output_path $OUT
 
 # Basismodel few-shot: per fold andere voorbeelden (uit ISEAR-training), dus alle 5 folds
-python3 project3/generate.py --instruction_type few-shot --num_examples_per_class 1 \
+python3 project3/generate.py --instruction_type few-shot --num_examples_per_class 4 \
   --model_name qwen-0.5b-instruct --input_path $DATA --output_path $OUT
 
 # LoRA: per fold een eigen adapter, dus alle 5 folds

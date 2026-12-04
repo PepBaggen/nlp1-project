@@ -239,7 +239,7 @@ if __name__ == "__main__":
                 for idx in chosen_index:
                     examples_text += f"Input: {examples[idx][0]}\nAnswer: {emotion}\n"
             
-            examples_folds[fold] = instruction + examples_text
+            examples_folds[fold] = instruction + "\n" + examples_text
             print(examples_folds)
     elif args.instruction_type != "0-shot":
         raise ValueError(f"Instruction type {args.instruction_type} not found")
