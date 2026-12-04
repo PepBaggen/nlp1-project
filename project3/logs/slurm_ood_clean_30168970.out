@@ -1,0 +1,730 @@
+============================================================================================== 
+Warning! Mixing Conda and module environments may lead to corruption of the
+user environment. 
+We do not recommend users mixing those two environments unless absolutely
+necessary. Note that 
+SURF does not provide any support for Conda environment.
+For more information, please refer to our software policy page:
+https://servicedesk.surf.nl/wiki/display/WIKI/Software+policy+Snellius#SoftwarepolicySnellius-UseofAnacondaandMinicondaenvironmentsonSnellius 
+
+Remember that many packages have already been installed on the system and can
+be loaded using 
+the 'module load <package__name>' command. If you are uncertain if a package is
+already available 
+on the system, please use 'module avail' or 'module spider' to search for it.
+============================================================================================== 
+[transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]Loading weights: 100%|██████████| 290/290 [00:00<00:00, 12104.89it/s]
+fold 0 greedy:   0%|          | 0/63 [00:00<?, ?it/s][transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+fold 0 greedy:   2%|▏         | 1/63 [00:00<00:33,  1.83it/s]fold 0 greedy:   3%|▎         | 2/63 [00:00<00:17,  3.50it/s]fold 0 greedy:   5%|▍         | 3/63 [00:00<00:12,  4.95it/s]fold 0 greedy:   6%|▋         | 4/63 [00:00<00:09,  6.08it/s]fold 0 greedy:   8%|▊         | 5/63 [00:00<00:08,  7.07it/s]fold 0 greedy:  10%|▉         | 6/63 [00:01<00:07,  7.85it/s]fold 0 greedy:  11%|█         | 7/63 [00:01<00:06,  8.42it/s]fold 0 greedy:  14%|█▍        | 9/63 [00:01<00:05,  9.57it/s]fold 0 greedy:  17%|█▋        | 11/63 [00:01<00:05,  9.68it/s]fold 0 greedy:  19%|█▉        | 12/63 [00:01<00:05,  9.70it/s]fold 0 greedy:  21%|██        | 13/63 [00:01<00:05,  9.77it/s]fold 0 greedy:  24%|██▍       | 15/63 [00:01<00:04,  9.86it/s]fold 0 greedy:  25%|██▌       | 16/63 [00:02<00:04,  9.87it/s]fold 0 greedy:  27%|██▋       | 17/63 [00:02<00:04,  9.89it/s]fold 0 greedy:  29%|██▊       | 18/63 [00:02<00:04,  9.92it/s]fold 0 greedy:  30%|███       | 19/63 [00:02<00:04,  9.89it/s]fold 0 greedy:  32%|███▏      | 20/63 [00:02<00:04,  9.86it/s]fold 0 greedy:  33%|███▎      | 21/63 [00:02<00:04,  9.86it/s]fold 0 greedy:  35%|███▍      | 22/63 [00:02<00:04,  9.83it/s]fold 0 greedy:  37%|███▋      | 23/63 [00:02<00:04,  9.32it/s]fold 0 greedy:  40%|███▉      | 25/63 [00:02<00:03,  9.63it/s]fold 0 greedy:  41%|████▏     | 26/63 [00:03<00:03,  9.70it/s]fold 0 greedy:  44%|████▍     | 28/63 [00:03<00:03,  9.85it/s]fold 0 greedy:  46%|████▌     | 29/63 [00:03<00:03,  9.87it/s]fold 0 greedy:  49%|████▉     | 31/63 [00:03<00:03,  9.60it/s]fold 0 greedy:  52%|█████▏    | 33/63 [00:03<00:03,  9.70it/s]fold 0 greedy:  54%|█████▍    | 34/63 [00:03<00:02,  9.75it/s]fold 0 greedy:  56%|█████▌    | 35/63 [00:03<00:02,  9.80it/s]fold 0 greedy:  57%|█████▋    | 36/63 [00:04<00:02,  9.84it/s]fold 0 greedy:  60%|██████    | 38/63 [00:04<00:02,  9.91it/s]fold 0 greedy:  62%|██████▏   | 39/63 [00:04<00:02,  9.93it/s]fold 0 greedy:  63%|██████▎   | 40/63 [00:04<00:02,  9.94it/s]fold 0 greedy:  65%|██████▌   | 41/63 [00:04<00:02,  9.65it/s]fold 0 greedy:  67%|██████▋   | 42/63 [00:04<00:02,  9.74it/s]fold 0 greedy:  68%|██████▊   | 43/63 [00:04<00:02,  9.73it/s]fold 0 greedy:  70%|██████▉   | 44/63 [00:04<00:01,  9.75it/s]fold 0 greedy:  71%|███████▏  | 45/63 [00:05<00:01,  9.82it/s]fold 0 greedy:  73%|███████▎  | 46/63 [00:05<00:01,  9.87it/s]fold 0 greedy:  75%|███████▍  | 47/63 [00:05<00:01,  9.84it/s]fold 0 greedy:  76%|███████▌  | 48/63 [00:05<00:01,  9.85it/s]fold 0 greedy:  78%|███████▊  | 49/63 [00:05<00:01,  9.89it/s]fold 0 greedy:  81%|████████  | 51/63 [00:05<00:01,  9.93it/s]fold 0 greedy:  83%|████████▎ | 52/63 [00:05<00:01,  9.92it/s]fold 0 greedy:  86%|████████▌ | 54/63 [00:05<00:00,  9.97it/s]fold 0 greedy:  87%|████████▋ | 55/63 [00:06<00:00,  9.97it/s]fold 0 greedy:  89%|████████▉ | 56/63 [00:06<00:00,  9.97it/s]fold 0 greedy:  90%|█████████ | 57/63 [00:06<00:00,  9.98it/s]fold 0 greedy:  92%|█████████▏| 58/63 [00:06<00:00,  9.97it/s]fold 0 greedy:  94%|█████████▎| 59/63 [00:06<00:00,  9.95it/s]fold 0 greedy:  95%|█████████▌| 60/63 [00:06<00:00,  9.95it/s]fold 0 greedy:  97%|█████████▋| 61/63 [00:06<00:00,  9.96it/s]fold 0 greedy:  98%|█████████▊| 62/63 [00:06<00:00,  9.95it/s]fold 0 greedy: 100%|██████████| 63/63 [00:06<00:00,  9.24it/s]
+fold 0 retry 1:   0%|          | 0/1 [00:00<?, ?it/s]fold 0 retry 1: 100%|██████████| 1/1 [00:00<00:00,  9.00it/s]fold 0 retry 1: 100%|██████████| 1/1 [00:00<00:00,  8.98it/s]
+fold 0 retry 2:   0%|          | 0/1 [00:00<?, ?it/s]fold 0 retry 2: 100%|██████████| 1/1 [00:00<00:00, 22.20it/s]
+fold 0 retry 3:   0%|          | 0/1 [00:00<?, ?it/s]fold 0 retry 3: 100%|██████████| 1/1 [00:00<00:00, 22.44it/s]
+{0: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: I was filled with joy when I heard that I had passed my Secondary  \nschool leaving certificate exam.\nAnswer: joy\nInput: My sister and brother in law returned from Sri Lanka where they  \nadopted a child. I went to pick them up at the airport.\nAnswer: joy\nInput: Got through first semester University.\nAnswer: joy\nInput: The day some friends of mine and I decided to go to Galicia on  \nholiday.\nAnswer: joy\nInput: When I was going home, I saw somathing which looked like a snake    \non the road but later I found out that it was only a stick.\nAnswer: fear\nInput: When I was just to be divorced.\nAnswer: fear\nInput: Car accident nearly occurred between us and drunk driver coming  \nin opposite direction it missed us by approx 1 m and collided  \n(after rolling twice midair) into nearby scrub.\nAnswer: fear\nInput: When I and the person mentioned above had a suspicion of  \npregnancy.\nAnswer: fear\nInput: [ On discovering the red-tapism and the bureaucratic, corrupt,  \ndecadent, degenerated infrastucture of every public utility,  \noffice and service; and the rampant corruption at every single  \nlevel of education and other institutions.]\nAnswer: anger\nInput: I was asked to stop studying economics, a field which interested  \nme, by my employers.\nAnswer: anger\nInput: My parents did not let me go on holidays with my friends.\nAnswer: anger\nInput: When I was at S.Y.Bajaj I wanted to get admission in another  \ncollege and this was not easy and I felt angry. \nAnswer: anger\nInput: One day I came across a certain boy who was intruding my  \nfriendship as lovers with my girlfriend and I was very sad  \nbecause I didn't expect that girl to disappoint me I regarded her  \nas being very faithful.\nAnswer: sadness\nInput: Loss of close relative.\nAnswer: sadness\nInput: This condition accumulated in my mind when funeral news was  \nbrought to my awareness, that a close relative had passed away.\nAnswer: sadness\nInput: When my boyfriend openly let me down, preferring another girl.\nAnswer: sadness\nInput: I discovered some pornographic literature in a workmates drawers.  \nThe literature featured pictures of naked women defecating on one  \nanother.\nAnswer: disgust\nInput: I had been forced to get together with strange and disgusting  \nclassmates.  The things they talked about disgusted me and made  \nme feel ill at ease.  I knew that I would feel unhappy if I  \nstayed there but I was defeated by the social norms.\nAnswer: disgust\nInput: During a summer holiday at a bar I happened to see a dead to the  \nworld woman.\nAnswer: disgust\nInput: After learning on the news about this man who killed more than  \n300 women and habitually copulated into their inert bodies.\nAnswer: disgust\nInput: I got pass marks in the H.S.S compulsory courses while most  \npeople performed well.\nAnswer: shame\nInput: Failing an examn.\nAnswer: shame\nInput: My brother came to see me and found me with a boy friend.  When  \nmy boyfriend greeted him, he did not answer and instead started  \nshouting at me and scolding me in the prescence of my boyfriend.\nAnswer: shame\nInput: When I was in the toilet and someone came in.\nAnswer: shame\nInput: I called off a relationship with one girl so I could see another.\nAnswer: guilt\nInput: Not keeping a promise of delivering materials of great importance  \nto the receiver.\nAnswer: guilt\nInput: When my library books were overdue and I did not have the money  \nto pay for them.\nAnswer: guilt\nInput: I thought that I could have avoided the above situation (the one  \nin fear) if I had concentrated more on my work, which I hate.\nAnswer: guilt\n"}
+{0: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: I was filled with joy when I heard that I had passed my Secondary  \nschool leaving certificate exam.\nAnswer: joy\nInput: My sister and brother in law returned from Sri Lanka where they  \nadopted a child. I went to pick them up at the airport.\nAnswer: joy\nInput: Got through first semester University.\nAnswer: joy\nInput: The day some friends of mine and I decided to go to Galicia on  \nholiday.\nAnswer: joy\nInput: When I was going home, I saw somathing which looked like a snake    \non the road but later I found out that it was only a stick.\nAnswer: fear\nInput: When I was just to be divorced.\nAnswer: fear\nInput: Car accident nearly occurred between us and drunk driver coming  \nin opposite direction it missed us by approx 1 m and collided  \n(after rolling twice midair) into nearby scrub.\nAnswer: fear\nInput: When I and the person mentioned above had a suspicion of  \npregnancy.\nAnswer: fear\nInput: [ On discovering the red-tapism and the bureaucratic, corrupt,  \ndecadent, degenerated infrastucture of every public utility,  \noffice and service; and the rampant corruption at every single  \nlevel of education and other institutions.]\nAnswer: anger\nInput: I was asked to stop studying economics, a field which interested  \nme, by my employers.\nAnswer: anger\nInput: My parents did not let me go on holidays with my friends.\nAnswer: anger\nInput: When I was at S.Y.Bajaj I wanted to get admission in another  \ncollege and this was not easy and I felt angry. \nAnswer: anger\nInput: One day I came across a certain boy who was intruding my  \nfriendship as lovers with my girlfriend and I was very sad  \nbecause I didn't expect that girl to disappoint me I regarded her  \nas being very faithful.\nAnswer: sadness\nInput: Loss of close relative.\nAnswer: sadness\nInput: This condition accumulated in my mind when funeral news was  \nbrought to my awareness, that a close relative had passed away.\nAnswer: sadness\nInput: When my boyfriend openly let me down, preferring another girl.\nAnswer: sadness\nInput: I discovered some pornographic literature in a workmates drawers.  \nThe literature featured pictures of naked women defecating on one  \nanother.\nAnswer: disgust\nInput: I had been forced to get together with strange and disgusting  \nclassmates.  The things they talked about disgusted me and made  \nme feel ill at ease.  I knew that I would feel unhappy if I  \nstayed there but I was defeated by the social norms.\nAnswer: disgust\nInput: During a summer holiday at a bar I happened to see a dead to the  \nworld woman.\nAnswer: disgust\nInput: After learning on the news about this man who killed more than  \n300 women and habitually copulated into their inert bodies.\nAnswer: disgust\nInput: I got pass marks in the H.S.S compulsory courses while most  \npeople performed well.\nAnswer: shame\nInput: Failing an examn.\nAnswer: shame\nInput: My brother came to see me and found me with a boy friend.  When  \nmy boyfriend greeted him, he did not answer and instead started  \nshouting at me and scolding me in the prescence of my boyfriend.\nAnswer: shame\nInput: When I was in the toilet and someone came in.\nAnswer: shame\nInput: I called off a relationship with one girl so I could see another.\nAnswer: guilt\nInput: Not keeping a promise of delivering materials of great importance  \nto the receiver.\nAnswer: guilt\nInput: When my library books were overdue and I did not have the money  \nto pay for them.\nAnswer: guilt\nInput: I thought that I could have avoided the above situation (the one  \nin fear) if I had concentrated more on my work, which I hate.\nAnswer: guilt\n", 1: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: My parents and brother came up over the weekend. We are a very  \nclose family. This was my first year away from home. They brought  \none jacko-lantern with a new design. That is the old joke that  \nwe have a great new design - it's always the same.\nAnswer: joy\nInput: When I called my boyfriend he asked me if I would live with him.\nAnswer: joy\nInput: Helping in the nursery school.\nAnswer: joy\nInput: I felt joy when I came to know Christ.  That is when I became a  \nChristian.\nAnswer: joy\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: One time I was injured when I was playing football at School in  \nBlantyre. I was brought to the hospital while my leg was totally  \nswollen. The x-rays confirmed there was no fracture but  \ncollection of blood n the muscles. I feared when they started to  \nincise the swollen part with surgical blade.\nAnswer: fear\nInput: I lived alone in a repulsive area in the city of Rotterdam. I was  \nannoyed, heard a lot of Burglary and assaults. Especially in the evening  \nand the night I frequently felt anxious.\nAnswer: fear\nInput: Before examination.\nAnswer: fear\nInput: One day I had sunned my favourite shirt and was putting it back  \nin the wardrobe when my younger brother snatched it from me and  \nwore it.  He had not had a bath and was very dirty.  I scolded him  \nbut he answered back and locked himself up in a room.  I was very  \nangry so I starteed kicking on the door and abusing him loudly  \nand freely.\nAnswer: anger\nInput: I was angry with a friend of mine who behaved in an affected  \nmanner.\nAnswer: anger\nInput: When my daughter began staying away from classes - at the age of  \nnine only.\nAnswer: anger\nInput: Finding out about Chinese money cannot buy foreign journals.\nAnswer: anger\nInput: I felt sad when a thief stole all the clothes from my friend's  \ncupboard at school (boarding).\nAnswer: sadness\nInput: A close friend died.\nAnswer: sadness\nInput: When my best friend got a boyfriend. Because of this a  \nrelationship of ten years was finished abruptely.\nAnswer: sadness\nInput: Guy I cared for went back to Canada to live.\nAnswer: sadness\nInput: A lie on the part of a person close to me.\nAnswer: disgust\nInput: When I was a child, one day while playing, I fell up to my waist  \nin mud.\nAnswer: disgust\nInput: When a boy put a handful of cooked potatoes down my dress and  \nthere was no water to clean up.\nAnswer: disgust\nInput: A girl who also hires a room in the house where I live always  \ntries to make a quarrel with everyone available she disgusts me.\nAnswer: disgust\nInput: I was very ashamed when I was neglected by a certain friend whom  \nI was thinking loved me very much.\nAnswer: shame\nInput: When dropping a carton of boiling soup onto a co-worker's leg -  \ncausing great pain, and for me, severe embarassment at my own  \nineptitude, and shame that another person suffered as a result.\nAnswer: shame\nInput: I was walking one day and I met a man who wanted to ask me about  \nmy brother but I didn't stop to hear what he was saying. I was  \nashamed when I found him at home and he told my brother what had  \nhappened.\nAnswer: shame\nInput: When a soppy poem that I had written to a boy was found and every  \none read it and started teasing me about it.\nAnswer: shame\nInput: I was with a girl one night and then did not call her again,  \nalthough she had asked me to do so.\nAnswer: guilt\nInput: I stole 5c from my mother's purse for a choo-choo bar - I was 6.\nAnswer: guilt\nInput: I promised my mother to come home on her birthday, but at last I  \nwas prevented. Nevertheless it would have been possible to go but  \nI did not.\nAnswer: guilt\nInput: Yesterday my boyfriend and I wanted to play billiards. However  \nthere were boys playing (5 times). My boyfriend then is fed up  \nand chagrined. In such case I think it is my fault.\nAnswer: guilt\n"}
+{0: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: I was filled with joy when I heard that I had passed my Secondary  \nschool leaving certificate exam.\nAnswer: joy\nInput: My sister and brother in law returned from Sri Lanka where they  \nadopted a child. I went to pick them up at the airport.\nAnswer: joy\nInput: Got through first semester University.\nAnswer: joy\nInput: The day some friends of mine and I decided to go to Galicia on  \nholiday.\nAnswer: joy\nInput: When I was going home, I saw somathing which looked like a snake    \non the road but later I found out that it was only a stick.\nAnswer: fear\nInput: When I was just to be divorced.\nAnswer: fear\nInput: Car accident nearly occurred between us and drunk driver coming  \nin opposite direction it missed us by approx 1 m and collided  \n(after rolling twice midair) into nearby scrub.\nAnswer: fear\nInput: When I and the person mentioned above had a suspicion of  \npregnancy.\nAnswer: fear\nInput: [ On discovering the red-tapism and the bureaucratic, corrupt,  \ndecadent, degenerated infrastucture of every public utility,  \noffice and service; and the rampant corruption at every single  \nlevel of education and other institutions.]\nAnswer: anger\nInput: I was asked to stop studying economics, a field which interested  \nme, by my employers.\nAnswer: anger\nInput: My parents did not let me go on holidays with my friends.\nAnswer: anger\nInput: When I was at S.Y.Bajaj I wanted to get admission in another  \ncollege and this was not easy and I felt angry. \nAnswer: anger\nInput: One day I came across a certain boy who was intruding my  \nfriendship as lovers with my girlfriend and I was very sad  \nbecause I didn't expect that girl to disappoint me I regarded her  \nas being very faithful.\nAnswer: sadness\nInput: Loss of close relative.\nAnswer: sadness\nInput: This condition accumulated in my mind when funeral news was  \nbrought to my awareness, that a close relative had passed away.\nAnswer: sadness\nInput: When my boyfriend openly let me down, preferring another girl.\nAnswer: sadness\nInput: I discovered some pornographic literature in a workmates drawers.  \nThe literature featured pictures of naked women defecating on one  \nanother.\nAnswer: disgust\nInput: I had been forced to get together with strange and disgusting  \nclassmates.  The things they talked about disgusted me and made  \nme feel ill at ease.  I knew that I would feel unhappy if I  \nstayed there but I was defeated by the social norms.\nAnswer: disgust\nInput: During a summer holiday at a bar I happened to see a dead to the  \nworld woman.\nAnswer: disgust\nInput: After learning on the news about this man who killed more than  \n300 women and habitually copulated into their inert bodies.\nAnswer: disgust\nInput: I got pass marks in the H.S.S compulsory courses while most  \npeople performed well.\nAnswer: shame\nInput: Failing an examn.\nAnswer: shame\nInput: My brother came to see me and found me with a boy friend.  When  \nmy boyfriend greeted him, he did not answer and instead started  \nshouting at me and scolding me in the prescence of my boyfriend.\nAnswer: shame\nInput: When I was in the toilet and someone came in.\nAnswer: shame\nInput: I called off a relationship with one girl so I could see another.\nAnswer: guilt\nInput: Not keeping a promise of delivering materials of great importance  \nto the receiver.\nAnswer: guilt\nInput: When my library books were overdue and I did not have the money  \nto pay for them.\nAnswer: guilt\nInput: I thought that I could have avoided the above situation (the one  \nin fear) if I had concentrated more on my work, which I hate.\nAnswer: guilt\n", 1: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: My parents and brother came up over the weekend. We are a very  \nclose family. This was my first year away from home. They brought  \none jacko-lantern with a new design. That is the old joke that  \nwe have a great new design - it's always the same.\nAnswer: joy\nInput: When I called my boyfriend he asked me if I would live with him.\nAnswer: joy\nInput: Helping in the nursery school.\nAnswer: joy\nInput: I felt joy when I came to know Christ.  That is when I became a  \nChristian.\nAnswer: joy\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: One time I was injured when I was playing football at School in  \nBlantyre. I was brought to the hospital while my leg was totally  \nswollen. The x-rays confirmed there was no fracture but  \ncollection of blood n the muscles. I feared when they started to  \nincise the swollen part with surgical blade.\nAnswer: fear\nInput: I lived alone in a repulsive area in the city of Rotterdam. I was  \nannoyed, heard a lot of Burglary and assaults. Especially in the evening  \nand the night I frequently felt anxious.\nAnswer: fear\nInput: Before examination.\nAnswer: fear\nInput: One day I had sunned my favourite shirt and was putting it back  \nin the wardrobe when my younger brother snatched it from me and  \nwore it.  He had not had a bath and was very dirty.  I scolded him  \nbut he answered back and locked himself up in a room.  I was very  \nangry so I starteed kicking on the door and abusing him loudly  \nand freely.\nAnswer: anger\nInput: I was angry with a friend of mine who behaved in an affected  \nmanner.\nAnswer: anger\nInput: When my daughter began staying away from classes - at the age of  \nnine only.\nAnswer: anger\nInput: Finding out about Chinese money cannot buy foreign journals.\nAnswer: anger\nInput: I felt sad when a thief stole all the clothes from my friend's  \ncupboard at school (boarding).\nAnswer: sadness\nInput: A close friend died.\nAnswer: sadness\nInput: When my best friend got a boyfriend. Because of this a  \nrelationship of ten years was finished abruptely.\nAnswer: sadness\nInput: Guy I cared for went back to Canada to live.\nAnswer: sadness\nInput: A lie on the part of a person close to me.\nAnswer: disgust\nInput: When I was a child, one day while playing, I fell up to my waist  \nin mud.\nAnswer: disgust\nInput: When a boy put a handful of cooked potatoes down my dress and  \nthere was no water to clean up.\nAnswer: disgust\nInput: A girl who also hires a room in the house where I live always  \ntries to make a quarrel with everyone available she disgusts me.\nAnswer: disgust\nInput: I was very ashamed when I was neglected by a certain friend whom  \nI was thinking loved me very much.\nAnswer: shame\nInput: When dropping a carton of boiling soup onto a co-worker's leg -  \ncausing great pain, and for me, severe embarassment at my own  \nineptitude, and shame that another person suffered as a result.\nAnswer: shame\nInput: I was walking one day and I met a man who wanted to ask me about  \nmy brother but I didn't stop to hear what he was saying. I was  \nashamed when I found him at home and he told my brother what had  \nhappened.\nAnswer: shame\nInput: When a soppy poem that I had written to a boy was found and every  \none read it and started teasing me about it.\nAnswer: shame\nInput: I was with a girl one night and then did not call her again,  \nalthough she had asked me to do so.\nAnswer: guilt\nInput: I stole 5c from my mother's purse for a choo-choo bar - I was 6.\nAnswer: guilt\nInput: I promised my mother to come home on her birthday, but at last I  \nwas prevented. Nevertheless it would have been possible to go but  \nI did not.\nAnswer: guilt\nInput: Yesterday my boyfriend and I wanted to play billiards. However  \nthere were boys playing (5 times). My boyfriend then is fed up  \nand chagrined. In such case I think it is my fault.\nAnswer: guilt\n", 2: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: Having a good trip on a boat with good friends.\nAnswer: joy\nInput: I passed my MCE Examination. at first I was worried but when I  \nheard my name I had joy in my heart and I arranged for a trip to  \nattend a wedding ceremony.\nAnswer: joy\nInput: I met my girlfriend on the way and she joyfully welcomed me on  \nthe way home.\nAnswer: joy\nInput: When I was told that I could take a week off and go for a trip  \nwith my friends.\nAnswer: joy\nInput: Motorcyclistic accident where for some minutes I didn\'t know if I  \nwas alive or dead, I remained "cold levered" during the situation  \nbut felt great fear.\nAnswer: fear\nInput: Was nearly knocked down by a car.\nAnswer: fear\nInput: When I dreamed that I was being attacked by a friend.\nAnswer: fear\nInput: To talk in a meeting - expound my thoughts on a subject. Fear  \ndelayed me acting to do this.\nAnswer: fear\nInput: When I was accused of something I had not done.\nAnswer: anger\nInput: A "higher status" colleague of mine despised my attitude and  \norganization of work.\nAnswer: anger\nInput: Mad at my dad.\nAnswer: anger\nInput: My class leader told me the university won\'t let all of us go to  \nyour lectures because we are not All English Class.\nAnswer: anger\nInput: When my friends died one after the other.  The first died in a  \ncar accident and the second one recently, due to an illness.\nAnswer: sadness\nInput: When you are far away from relatives and friends. I feel sad for  \nmy early years, for the freedom and the carefree years of  \nchildhood.\nAnswer: sadness\nInput: Talking to a pensioned and bitter "street order" policeman.\nAnswer: sadness\nInput: Saw the village I come from still pay money to buy wife.\nAnswer: sadness\nInput: When I read about or think about environmental pollution, the  \narmor race, starvation, etc. Then one realizes that mankind is  \nbad, most important is power and money, at the cost of nature and  \nmankind.\nAnswer: disgust\nInput: When my cousin put feaces in my washing.  A silly idea which was  \nmeant to be a joke.\nAnswer: disgust\nInput: Cleaning the bathroom of my apt. and realizing my roommate who  \nhad lived there all summer by himself had never cleaned the  \nplace.\nAnswer: disgust\nInput: When I read racist slogans on the walls.\nAnswer: disgust\nInput: Not finishing homework.\nAnswer: shame\nInput: A mishap suffered on misinterpreting a girl\'s proposition.\nAnswer: shame\nInput: I had a short lasting sexual relationship with someone I didn\'t  \nlove.\nAnswer: shame\nInput: A friend catched me while masturbating. I am not fully sure  \nwhether she saw it or not.\nAnswer: shame\nInput: Not attending school, when  am not sick - but in need of mental  \nrest. Staff on your return query your "sickness" - it is easier  \nin N.Z. to be sick, rather than confide other personal reasons  \netc.\nAnswer: guilt\nInput: I felt guilty last year during the winter term exams. A colleague  \nof mine asked me to give him my lecture notes (I had very good  \nnotes and I had passed my exam in advance) but I still don\'t know  \nwhy I didn\'t give them to him. That colleague failed and he was  \non the verge of not passing it at the supplementary examinations.\nAnswer: guilt\nInput: When I was 17, I told Mum I came in at midnight, when really it  \nwas 3.30.\nAnswer: guilt\nInput: After I reluctantly refused to dine with a certain man on the  \nsame table.\nAnswer: guilt\n'}
+{0: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: I was filled with joy when I heard that I had passed my Secondary  \nschool leaving certificate exam.\nAnswer: joy\nInput: My sister and brother in law returned from Sri Lanka where they  \nadopted a child. I went to pick them up at the airport.\nAnswer: joy\nInput: Got through first semester University.\nAnswer: joy\nInput: The day some friends of mine and I decided to go to Galicia on  \nholiday.\nAnswer: joy\nInput: When I was going home, I saw somathing which looked like a snake    \non the road but later I found out that it was only a stick.\nAnswer: fear\nInput: When I was just to be divorced.\nAnswer: fear\nInput: Car accident nearly occurred between us and drunk driver coming  \nin opposite direction it missed us by approx 1 m and collided  \n(after rolling twice midair) into nearby scrub.\nAnswer: fear\nInput: When I and the person mentioned above had a suspicion of  \npregnancy.\nAnswer: fear\nInput: [ On discovering the red-tapism and the bureaucratic, corrupt,  \ndecadent, degenerated infrastucture of every public utility,  \noffice and service; and the rampant corruption at every single  \nlevel of education and other institutions.]\nAnswer: anger\nInput: I was asked to stop studying economics, a field which interested  \nme, by my employers.\nAnswer: anger\nInput: My parents did not let me go on holidays with my friends.\nAnswer: anger\nInput: When I was at S.Y.Bajaj I wanted to get admission in another  \ncollege and this was not easy and I felt angry. \nAnswer: anger\nInput: One day I came across a certain boy who was intruding my  \nfriendship as lovers with my girlfriend and I was very sad  \nbecause I didn't expect that girl to disappoint me I regarded her  \nas being very faithful.\nAnswer: sadness\nInput: Loss of close relative.\nAnswer: sadness\nInput: This condition accumulated in my mind when funeral news was  \nbrought to my awareness, that a close relative had passed away.\nAnswer: sadness\nInput: When my boyfriend openly let me down, preferring another girl.\nAnswer: sadness\nInput: I discovered some pornographic literature in a workmates drawers.  \nThe literature featured pictures of naked women defecating on one  \nanother.\nAnswer: disgust\nInput: I had been forced to get together with strange and disgusting  \nclassmates.  The things they talked about disgusted me and made  \nme feel ill at ease.  I knew that I would feel unhappy if I  \nstayed there but I was defeated by the social norms.\nAnswer: disgust\nInput: During a summer holiday at a bar I happened to see a dead to the  \nworld woman.\nAnswer: disgust\nInput: After learning on the news about this man who killed more than  \n300 women and habitually copulated into their inert bodies.\nAnswer: disgust\nInput: I got pass marks in the H.S.S compulsory courses while most  \npeople performed well.\nAnswer: shame\nInput: Failing an examn.\nAnswer: shame\nInput: My brother came to see me and found me with a boy friend.  When  \nmy boyfriend greeted him, he did not answer and instead started  \nshouting at me and scolding me in the prescence of my boyfriend.\nAnswer: shame\nInput: When I was in the toilet and someone came in.\nAnswer: shame\nInput: I called off a relationship with one girl so I could see another.\nAnswer: guilt\nInput: Not keeping a promise of delivering materials of great importance  \nto the receiver.\nAnswer: guilt\nInput: When my library books were overdue and I did not have the money  \nto pay for them.\nAnswer: guilt\nInput: I thought that I could have avoided the above situation (the one  \nin fear) if I had concentrated more on my work, which I hate.\nAnswer: guilt\n", 1: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: My parents and brother came up over the weekend. We are a very  \nclose family. This was my first year away from home. They brought  \none jacko-lantern with a new design. That is the old joke that  \nwe have a great new design - it's always the same.\nAnswer: joy\nInput: When I called my boyfriend he asked me if I would live with him.\nAnswer: joy\nInput: Helping in the nursery school.\nAnswer: joy\nInput: I felt joy when I came to know Christ.  That is when I became a  \nChristian.\nAnswer: joy\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: One time I was injured when I was playing football at School in  \nBlantyre. I was brought to the hospital while my leg was totally  \nswollen. The x-rays confirmed there was no fracture but  \ncollection of blood n the muscles. I feared when they started to  \nincise the swollen part with surgical blade.\nAnswer: fear\nInput: I lived alone in a repulsive area in the city of Rotterdam. I was  \nannoyed, heard a lot of Burglary and assaults. Especially in the evening  \nand the night I frequently felt anxious.\nAnswer: fear\nInput: Before examination.\nAnswer: fear\nInput: One day I had sunned my favourite shirt and was putting it back  \nin the wardrobe when my younger brother snatched it from me and  \nwore it.  He had not had a bath and was very dirty.  I scolded him  \nbut he answered back and locked himself up in a room.  I was very  \nangry so I starteed kicking on the door and abusing him loudly  \nand freely.\nAnswer: anger\nInput: I was angry with a friend of mine who behaved in an affected  \nmanner.\nAnswer: anger\nInput: When my daughter began staying away from classes - at the age of  \nnine only.\nAnswer: anger\nInput: Finding out about Chinese money cannot buy foreign journals.\nAnswer: anger\nInput: I felt sad when a thief stole all the clothes from my friend's  \ncupboard at school (boarding).\nAnswer: sadness\nInput: A close friend died.\nAnswer: sadness\nInput: When my best friend got a boyfriend. Because of this a  \nrelationship of ten years was finished abruptely.\nAnswer: sadness\nInput: Guy I cared for went back to Canada to live.\nAnswer: sadness\nInput: A lie on the part of a person close to me.\nAnswer: disgust\nInput: When I was a child, one day while playing, I fell up to my waist  \nin mud.\nAnswer: disgust\nInput: When a boy put a handful of cooked potatoes down my dress and  \nthere was no water to clean up.\nAnswer: disgust\nInput: A girl who also hires a room in the house where I live always  \ntries to make a quarrel with everyone available she disgusts me.\nAnswer: disgust\nInput: I was very ashamed when I was neglected by a certain friend whom  \nI was thinking loved me very much.\nAnswer: shame\nInput: When dropping a carton of boiling soup onto a co-worker's leg -  \ncausing great pain, and for me, severe embarassment at my own  \nineptitude, and shame that another person suffered as a result.\nAnswer: shame\nInput: I was walking one day and I met a man who wanted to ask me about  \nmy brother but I didn't stop to hear what he was saying. I was  \nashamed when I found him at home and he told my brother what had  \nhappened.\nAnswer: shame\nInput: When a soppy poem that I had written to a boy was found and every  \none read it and started teasing me about it.\nAnswer: shame\nInput: I was with a girl one night and then did not call her again,  \nalthough she had asked me to do so.\nAnswer: guilt\nInput: I stole 5c from my mother's purse for a choo-choo bar - I was 6.\nAnswer: guilt\nInput: I promised my mother to come home on her birthday, but at last I  \nwas prevented. Nevertheless it would have been possible to go but  \nI did not.\nAnswer: guilt\nInput: Yesterday my boyfriend and I wanted to play billiards. However  \nthere were boys playing (5 times). My boyfriend then is fed up  \nand chagrined. In such case I think it is my fault.\nAnswer: guilt\n", 2: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: Having a good trip on a boat with good friends.\nAnswer: joy\nInput: I passed my MCE Examination. at first I was worried but when I  \nheard my name I had joy in my heart and I arranged for a trip to  \nattend a wedding ceremony.\nAnswer: joy\nInput: I met my girlfriend on the way and she joyfully welcomed me on  \nthe way home.\nAnswer: joy\nInput: When I was told that I could take a week off and go for a trip  \nwith my friends.\nAnswer: joy\nInput: Motorcyclistic accident where for some minutes I didn\'t know if I  \nwas alive or dead, I remained "cold levered" during the situation  \nbut felt great fear.\nAnswer: fear\nInput: Was nearly knocked down by a car.\nAnswer: fear\nInput: When I dreamed that I was being attacked by a friend.\nAnswer: fear\nInput: To talk in a meeting - expound my thoughts on a subject. Fear  \ndelayed me acting to do this.\nAnswer: fear\nInput: When I was accused of something I had not done.\nAnswer: anger\nInput: A "higher status" colleague of mine despised my attitude and  \norganization of work.\nAnswer: anger\nInput: Mad at my dad.\nAnswer: anger\nInput: My class leader told me the university won\'t let all of us go to  \nyour lectures because we are not All English Class.\nAnswer: anger\nInput: When my friends died one after the other.  The first died in a  \ncar accident and the second one recently, due to an illness.\nAnswer: sadness\nInput: When you are far away from relatives and friends. I feel sad for  \nmy early years, for the freedom and the carefree years of  \nchildhood.\nAnswer: sadness\nInput: Talking to a pensioned and bitter "street order" policeman.\nAnswer: sadness\nInput: Saw the village I come from still pay money to buy wife.\nAnswer: sadness\nInput: When I read about or think about environmental pollution, the  \narmor race, starvation, etc. Then one realizes that mankind is  \nbad, most important is power and money, at the cost of nature and  \nmankind.\nAnswer: disgust\nInput: When my cousin put feaces in my washing.  A silly idea which was  \nmeant to be a joke.\nAnswer: disgust\nInput: Cleaning the bathroom of my apt. and realizing my roommate who  \nhad lived there all summer by himself had never cleaned the  \nplace.\nAnswer: disgust\nInput: When I read racist slogans on the walls.\nAnswer: disgust\nInput: Not finishing homework.\nAnswer: shame\nInput: A mishap suffered on misinterpreting a girl\'s proposition.\nAnswer: shame\nInput: I had a short lasting sexual relationship with someone I didn\'t  \nlove.\nAnswer: shame\nInput: A friend catched me while masturbating. I am not fully sure  \nwhether she saw it or not.\nAnswer: shame\nInput: Not attending school, when  am not sick - but in need of mental  \nrest. Staff on your return query your "sickness" - it is easier  \nin N.Z. to be sick, rather than confide other personal reasons  \netc.\nAnswer: guilt\nInput: I felt guilty last year during the winter term exams. A colleague  \nof mine asked me to give him my lecture notes (I had very good  \nnotes and I had passed my exam in advance) but I still don\'t know  \nwhy I didn\'t give them to him. That colleague failed and he was  \non the verge of not passing it at the supplementary examinations.\nAnswer: guilt\nInput: When I was 17, I told Mum I came in at midnight, when really it  \nwas 3.30.\nAnswer: guilt\nInput: After I reluctantly refused to dine with a certain man on the  \nsame table.\nAnswer: guilt\n', 3: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: When a study tour got confirmed, I was happy all the time till     \nthe tour began.\nAnswer: joy\nInput: My son passed grade 7 and was accepted for form I.\nAnswer: joy\nInput: When you told everyone in the last lecture you will do all  \nlectures again in English and everybody can come (not only  \nEnglish classes)\nAnswer: joy\nInput: I was "best man" at my brother\'s wedding a year ago.\nAnswer: joy\nInput: One day, when I realized that I was alone, I felt fear of  \nloneliness.\nAnswer: fear\nInput: When there was a bomb threat in Tolman Hall. This was the first  \ntime that I felt my life could be in danger.\nAnswer: fear\nInput: When I almost ran over a small boy who suddenly was in front of  \nmy car.\nAnswer: fear\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: Going to Cowell Hospital and finding out tediously that I had a  \nstress fracture. The anger came when the senile doctors found out  \n4 weeks later that I had 2 stress fractures in one foot and  \nshould have had crutches. I was in distinct pain and barely could  \nwalk to classes. They said it would be better in 2 weeks.\nAnswer: anger\nInput: I was to meet a friend at the bus-stop (he was coming to visit  \nus) and he did not turn up.  After having waited for him for some time      \n(about an hour) I called him up, to be told that he did not  \nintend to come as he was feeling tired.\nAnswer: anger\nInput: Someone drove into my car and then denied that it had happened.\nAnswer: anger\nInput: I was angry at a University tutorial when an ignorant loudmouth  \npersisted in trying to dominate the conversation.\nAnswer: anger\nInput: My old teacher in primary school died.\nAnswer: sadness\nInput: I saw a friend of mine who had suffered a very heavy contusion  \nafter an accident.\nAnswer: sadness\nInput: While walking through an old mining area, I unwittingly disturbed  \na wallaby which, in its resultant flight, accidentally fell down  \na deep mine shaft. On investigation it seemed uninjured, but it  \nwas impossible for the wallaby to get out, and also for me to get  \nit out of the shaft. To prevent its suffering a slow death, I  \nshot it.\nAnswer: sadness\nInput: Three weeks ago a friend of mine bid me good-bye before going  \nabroad.  I felt happy for her as she was achieving something by  \nmaking the trip, but I also felt sad as I would not be seeing her  \nfor a long time.\nAnswer: sadness\nInput: Seeing a pornographic film when looking for a place to live.\nAnswer: disgust\nInput: Dog dirt which thaws in the spring.\nAnswer: disgust\nInput: When I was travelling to school by bus, I went past a place  \nwhere a sewer had been repaired.  There was a bad strong smell  \nwhich suffocated me and I wanted to leave the place immediately.\nAnswer: disgust\nInput: When working in a chemical laundry, I saw rats and maggots in the  \nwashing.\nAnswer: disgust\nInput: Watching Muldoon act as my P.M.\nAnswer: shame\nInput: I borrowed $ 20.00 from a friend and paid him back much later  \nthan I had originally intended.\nAnswer: shame\nInput: When I did not buy what I had promised to.\nAnswer: shame\nInput: After having quarelled unnecessarily and without any reason, and  \nhaving been stupidly cross in every way.\nAnswer: shame\nInput: When I took away my best friend\'s boyfriend.\nAnswer: guilt\nInput: I saved up money for a good purpose. As I also have to organise a  \nparty I am afraid there will rest only a little money for the  \ngood purpose I feel guilty about this.\nAnswer: guilt\nInput: I felt guilty when I lost K43 for my friend when he was arrested.\nAnswer: guilt\nInput: When I finished a test type of exam and did not dare to answer  \nany question, I doubted whether I would pass the exam  or not.\nAnswer: guilt\n'}
+{0: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: I was filled with joy when I heard that I had passed my Secondary  \nschool leaving certificate exam.\nAnswer: joy\nInput: My sister and brother in law returned from Sri Lanka where they  \nadopted a child. I went to pick them up at the airport.\nAnswer: joy\nInput: Got through first semester University.\nAnswer: joy\nInput: The day some friends of mine and I decided to go to Galicia on  \nholiday.\nAnswer: joy\nInput: When I was going home, I saw somathing which looked like a snake    \non the road but later I found out that it was only a stick.\nAnswer: fear\nInput: When I was just to be divorced.\nAnswer: fear\nInput: Car accident nearly occurred between us and drunk driver coming  \nin opposite direction it missed us by approx 1 m and collided  \n(after rolling twice midair) into nearby scrub.\nAnswer: fear\nInput: When I and the person mentioned above had a suspicion of  \npregnancy.\nAnswer: fear\nInput: [ On discovering the red-tapism and the bureaucratic, corrupt,  \ndecadent, degenerated infrastucture of every public utility,  \noffice and service; and the rampant corruption at every single  \nlevel of education and other institutions.]\nAnswer: anger\nInput: I was asked to stop studying economics, a field which interested  \nme, by my employers.\nAnswer: anger\nInput: My parents did not let me go on holidays with my friends.\nAnswer: anger\nInput: When I was at S.Y.Bajaj I wanted to get admission in another  \ncollege and this was not easy and I felt angry. \nAnswer: anger\nInput: One day I came across a certain boy who was intruding my  \nfriendship as lovers with my girlfriend and I was very sad  \nbecause I didn't expect that girl to disappoint me I regarded her  \nas being very faithful.\nAnswer: sadness\nInput: Loss of close relative.\nAnswer: sadness\nInput: This condition accumulated in my mind when funeral news was  \nbrought to my awareness, that a close relative had passed away.\nAnswer: sadness\nInput: When my boyfriend openly let me down, preferring another girl.\nAnswer: sadness\nInput: I discovered some pornographic literature in a workmates drawers.  \nThe literature featured pictures of naked women defecating on one  \nanother.\nAnswer: disgust\nInput: I had been forced to get together with strange and disgusting  \nclassmates.  The things they talked about disgusted me and made  \nme feel ill at ease.  I knew that I would feel unhappy if I  \nstayed there but I was defeated by the social norms.\nAnswer: disgust\nInput: During a summer holiday at a bar I happened to see a dead to the  \nworld woman.\nAnswer: disgust\nInput: After learning on the news about this man who killed more than  \n300 women and habitually copulated into their inert bodies.\nAnswer: disgust\nInput: I got pass marks in the H.S.S compulsory courses while most  \npeople performed well.\nAnswer: shame\nInput: Failing an examn.\nAnswer: shame\nInput: My brother came to see me and found me with a boy friend.  When  \nmy boyfriend greeted him, he did not answer and instead started  \nshouting at me and scolding me in the prescence of my boyfriend.\nAnswer: shame\nInput: When I was in the toilet and someone came in.\nAnswer: shame\nInput: I called off a relationship with one girl so I could see another.\nAnswer: guilt\nInput: Not keeping a promise of delivering materials of great importance  \nto the receiver.\nAnswer: guilt\nInput: When my library books were overdue and I did not have the money  \nto pay for them.\nAnswer: guilt\nInput: I thought that I could have avoided the above situation (the one  \nin fear) if I had concentrated more on my work, which I hate.\nAnswer: guilt\n", 1: "You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: My parents and brother came up over the weekend. We are a very  \nclose family. This was my first year away from home. They brought  \none jacko-lantern with a new design. That is the old joke that  \nwe have a great new design - it's always the same.\nAnswer: joy\nInput: When I called my boyfriend he asked me if I would live with him.\nAnswer: joy\nInput: Helping in the nursery school.\nAnswer: joy\nInput: I felt joy when I came to know Christ.  That is when I became a  \nChristian.\nAnswer: joy\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: One time I was injured when I was playing football at School in  \nBlantyre. I was brought to the hospital while my leg was totally  \nswollen. The x-rays confirmed there was no fracture but  \ncollection of blood n the muscles. I feared when they started to  \nincise the swollen part with surgical blade.\nAnswer: fear\nInput: I lived alone in a repulsive area in the city of Rotterdam. I was  \nannoyed, heard a lot of Burglary and assaults. Especially in the evening  \nand the night I frequently felt anxious.\nAnswer: fear\nInput: Before examination.\nAnswer: fear\nInput: One day I had sunned my favourite shirt and was putting it back  \nin the wardrobe when my younger brother snatched it from me and  \nwore it.  He had not had a bath and was very dirty.  I scolded him  \nbut he answered back and locked himself up in a room.  I was very  \nangry so I starteed kicking on the door and abusing him loudly  \nand freely.\nAnswer: anger\nInput: I was angry with a friend of mine who behaved in an affected  \nmanner.\nAnswer: anger\nInput: When my daughter began staying away from classes - at the age of  \nnine only.\nAnswer: anger\nInput: Finding out about Chinese money cannot buy foreign journals.\nAnswer: anger\nInput: I felt sad when a thief stole all the clothes from my friend's  \ncupboard at school (boarding).\nAnswer: sadness\nInput: A close friend died.\nAnswer: sadness\nInput: When my best friend got a boyfriend. Because of this a  \nrelationship of ten years was finished abruptely.\nAnswer: sadness\nInput: Guy I cared for went back to Canada to live.\nAnswer: sadness\nInput: A lie on the part of a person close to me.\nAnswer: disgust\nInput: When I was a child, one day while playing, I fell up to my waist  \nin mud.\nAnswer: disgust\nInput: When a boy put a handful of cooked potatoes down my dress and  \nthere was no water to clean up.\nAnswer: disgust\nInput: A girl who also hires a room in the house where I live always  \ntries to make a quarrel with everyone available she disgusts me.\nAnswer: disgust\nInput: I was very ashamed when I was neglected by a certain friend whom  \nI was thinking loved me very much.\nAnswer: shame\nInput: When dropping a carton of boiling soup onto a co-worker's leg -  \ncausing great pain, and for me, severe embarassment at my own  \nineptitude, and shame that another person suffered as a result.\nAnswer: shame\nInput: I was walking one day and I met a man who wanted to ask me about  \nmy brother but I didn't stop to hear what he was saying. I was  \nashamed when I found him at home and he told my brother what had  \nhappened.\nAnswer: shame\nInput: When a soppy poem that I had written to a boy was found and every  \none read it and started teasing me about it.\nAnswer: shame\nInput: I was with a girl one night and then did not call her again,  \nalthough she had asked me to do so.\nAnswer: guilt\nInput: I stole 5c from my mother's purse for a choo-choo bar - I was 6.\nAnswer: guilt\nInput: I promised my mother to come home on her birthday, but at last I  \nwas prevented. Nevertheless it would have been possible to go but  \nI did not.\nAnswer: guilt\nInput: Yesterday my boyfriend and I wanted to play billiards. However  \nthere were boys playing (5 times). My boyfriend then is fed up  \nand chagrined. In such case I think it is my fault.\nAnswer: guilt\n", 2: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: Having a good trip on a boat with good friends.\nAnswer: joy\nInput: I passed my MCE Examination. at first I was worried but when I  \nheard my name I had joy in my heart and I arranged for a trip to  \nattend a wedding ceremony.\nAnswer: joy\nInput: I met my girlfriend on the way and she joyfully welcomed me on  \nthe way home.\nAnswer: joy\nInput: When I was told that I could take a week off and go for a trip  \nwith my friends.\nAnswer: joy\nInput: Motorcyclistic accident where for some minutes I didn\'t know if I  \nwas alive or dead, I remained "cold levered" during the situation  \nbut felt great fear.\nAnswer: fear\nInput: Was nearly knocked down by a car.\nAnswer: fear\nInput: When I dreamed that I was being attacked by a friend.\nAnswer: fear\nInput: To talk in a meeting - expound my thoughts on a subject. Fear  \ndelayed me acting to do this.\nAnswer: fear\nInput: When I was accused of something I had not done.\nAnswer: anger\nInput: A "higher status" colleague of mine despised my attitude and  \norganization of work.\nAnswer: anger\nInput: Mad at my dad.\nAnswer: anger\nInput: My class leader told me the university won\'t let all of us go to  \nyour lectures because we are not All English Class.\nAnswer: anger\nInput: When my friends died one after the other.  The first died in a  \ncar accident and the second one recently, due to an illness.\nAnswer: sadness\nInput: When you are far away from relatives and friends. I feel sad for  \nmy early years, for the freedom and the carefree years of  \nchildhood.\nAnswer: sadness\nInput: Talking to a pensioned and bitter "street order" policeman.\nAnswer: sadness\nInput: Saw the village I come from still pay money to buy wife.\nAnswer: sadness\nInput: When I read about or think about environmental pollution, the  \narmor race, starvation, etc. Then one realizes that mankind is  \nbad, most important is power and money, at the cost of nature and  \nmankind.\nAnswer: disgust\nInput: When my cousin put feaces in my washing.  A silly idea which was  \nmeant to be a joke.\nAnswer: disgust\nInput: Cleaning the bathroom of my apt. and realizing my roommate who  \nhad lived there all summer by himself had never cleaned the  \nplace.\nAnswer: disgust\nInput: When I read racist slogans on the walls.\nAnswer: disgust\nInput: Not finishing homework.\nAnswer: shame\nInput: A mishap suffered on misinterpreting a girl\'s proposition.\nAnswer: shame\nInput: I had a short lasting sexual relationship with someone I didn\'t  \nlove.\nAnswer: shame\nInput: A friend catched me while masturbating. I am not fully sure  \nwhether she saw it or not.\nAnswer: shame\nInput: Not attending school, when  am not sick - but in need of mental  \nrest. Staff on your return query your "sickness" - it is easier  \nin N.Z. to be sick, rather than confide other personal reasons  \netc.\nAnswer: guilt\nInput: I felt guilty last year during the winter term exams. A colleague  \nof mine asked me to give him my lecture notes (I had very good  \nnotes and I had passed my exam in advance) but I still don\'t know  \nwhy I didn\'t give them to him. That colleague failed and he was  \non the verge of not passing it at the supplementary examinations.\nAnswer: guilt\nInput: When I was 17, I told Mum I came in at midnight, when really it  \nwas 3.30.\nAnswer: guilt\nInput: After I reluctantly refused to dine with a certain man on the  \nsame table.\nAnswer: guilt\n', 3: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: When a study tour got confirmed, I was happy all the time till     \nthe tour began.\nAnswer: joy\nInput: My son passed grade 7 and was accepted for form I.\nAnswer: joy\nInput: When you told everyone in the last lecture you will do all  \nlectures again in English and everybody can come (not only  \nEnglish classes)\nAnswer: joy\nInput: I was "best man" at my brother\'s wedding a year ago.\nAnswer: joy\nInput: One day, when I realized that I was alone, I felt fear of  \nloneliness.\nAnswer: fear\nInput: When there was a bomb threat in Tolman Hall. This was the first  \ntime that I felt my life could be in danger.\nAnswer: fear\nInput: When I almost ran over a small boy who suddenly was in front of  \nmy car.\nAnswer: fear\nInput: When I was attending an authorized demonstrationand the police  \nrushed brutally at the demonstrators, without any warning.\nAnswer: fear\nInput: Going to Cowell Hospital and finding out tediously that I had a  \nstress fracture. The anger came when the senile doctors found out  \n4 weeks later that I had 2 stress fractures in one foot and  \nshould have had crutches. I was in distinct pain and barely could  \nwalk to classes. They said it would be better in 2 weeks.\nAnswer: anger\nInput: I was to meet a friend at the bus-stop (he was coming to visit  \nus) and he did not turn up.  After having waited for him for some time      \n(about an hour) I called him up, to be told that he did not  \nintend to come as he was feeling tired.\nAnswer: anger\nInput: Someone drove into my car and then denied that it had happened.\nAnswer: anger\nInput: I was angry at a University tutorial when an ignorant loudmouth  \npersisted in trying to dominate the conversation.\nAnswer: anger\nInput: My old teacher in primary school died.\nAnswer: sadness\nInput: I saw a friend of mine who had suffered a very heavy contusion  \nafter an accident.\nAnswer: sadness\nInput: While walking through an old mining area, I unwittingly disturbed  \na wallaby which, in its resultant flight, accidentally fell down  \na deep mine shaft. On investigation it seemed uninjured, but it  \nwas impossible for the wallaby to get out, and also for me to get  \nit out of the shaft. To prevent its suffering a slow death, I  \nshot it.\nAnswer: sadness\nInput: Three weeks ago a friend of mine bid me good-bye before going  \nabroad.  I felt happy for her as she was achieving something by  \nmaking the trip, but I also felt sad as I would not be seeing her  \nfor a long time.\nAnswer: sadness\nInput: Seeing a pornographic film when looking for a place to live.\nAnswer: disgust\nInput: Dog dirt which thaws in the spring.\nAnswer: disgust\nInput: When I was travelling to school by bus, I went past a place  \nwhere a sewer had been repaired.  There was a bad strong smell  \nwhich suffocated me and I wanted to leave the place immediately.\nAnswer: disgust\nInput: When working in a chemical laundry, I saw rats and maggots in the  \nwashing.\nAnswer: disgust\nInput: Watching Muldoon act as my P.M.\nAnswer: shame\nInput: I borrowed $ 20.00 from a friend and paid him back much later  \nthan I had originally intended.\nAnswer: shame\nInput: When I did not buy what I had promised to.\nAnswer: shame\nInput: After having quarelled unnecessarily and without any reason, and  \nhaving been stupidly cross in every way.\nAnswer: shame\nInput: When I took away my best friend\'s boyfriend.\nAnswer: guilt\nInput: I saved up money for a good purpose. As I also have to organise a  \nparty I am afraid there will rest only a little money for the  \ngood purpose I feel guilty about this.\nAnswer: guilt\nInput: I felt guilty when I lost K43 for my friend when he was arrested.\nAnswer: guilt\nInput: When I finished a test type of exam and did not dare to answer  \nany question, I doubted whether I would pass the exam  or not.\nAnswer: guilt\n', 4: 'You are a bot that predicts the emotion in a text.\nThe options are: joy, fear, anger, sadness, disgust, shame, guilt.\nJust respond with the emotion.\nHere are some examples of inputs and outputs:\nInput: When I won the "Under 18" Showjumping at the Brookfield Show. The  \ncompetition was very stiff and there were many riders competing.\nAnswer: joy\nInput: When I received a letter from a woman I thought had not ever  \ncared for me.  This was when I needed her and I was overjoyed to  \nlearn that it was me who was delaying things.\nAnswer: joy\nInput: When I went to the pub with a large group of friends, we drank  \nand danced.\nAnswer: joy\nInput: When I won my car. \nAnswer: joy\nInput: Confronted outside a party by some very nasty character -  \ngesturing to a car full of mean-acting friends - felt in danger.\nAnswer: fear\nInput: Fighting with class mates in Highschool.\nAnswer: fear\nInput: Thinking about death when walking alone at night.\nAnswer: fear\nInput: I had a car accident.\nAnswer: fear\nInput: Jealous of my husband\'s old girlfriend.  We met her with her  \nhusband and there was a lot of reminiscing.\nAnswer: anger\nInput: When my father made my mother go through really terrible  \nsituations, I felt furious, impotent, nervous, upset, ........\nAnswer: anger\nInput: My flatmate was asking questions about my relationship with my  \nboyfriend, whether I wasn\'t treating him as unfairly as I claimed  \nhe\'d been treating me. As a result, I was angered, and became  \ndefensive.\nAnswer: anger\nInput: Being mistreated by other people.\nAnswer: anger\nInput: Lost my girl-friend.\nAnswer: sadness\nInput: I was alone in my parents\' house, having made plans to spend the  \nafternoon with a lover (plans which the lover cancelled),  \nwatching a movie and considering my life and circumstances -  \npressures of examinations in particular.\nAnswer: sadness\nInput: At the beginning of the year I moved to a new city - I felt sad  \nas I had to leave many friends and family members behind.\nAnswer: sadness\nInput: When my father a 4th/5th generation colonial (from Eng.) attacked  \nme verbally about my chosen partner. A man whom he discarded  \nbecause his colour skin was not white. His ultimate disgust  \nsaddned me.\nAnswer: sadness\nInput: I am disgusted with my sister\'s husband. On an early Sunday  \nmorning after having knocked at my door, he suddenly rushed in  \nand finching me still in bed he began quarrelling about  \nsomething. I could not understand. I heard his last words: "Don\'t  \nstare at me so because I\'ll beat you in your bed" I got up  \nterrified and a thrashing followed.\nAnswer: disgust\nInput: I felt disgust when I saw a dead animal on the roadway.\nAnswer: disgust\nInput: I detest any kind of constraint and hate the attempts of elder  \npeople to force me to a norm of behavior without having legal or  \nmoral rights to do it. I felt this emotion when a neighbour of  \nmine made me kick out my guests because they had talked very  \nloudly and threatened that with "connections" she will expel me  \nfrom the inst.\nAnswer: disgust\nInput: I was an instructior in a youth organization.  Whenever we, the  \ninstructors would have a meeting the advisor would be present.   \nHe did not understand our worknig conditions but talked a lot  \nand had a lot of outdated ideas.  Whenever we disagreed with him  \nhe was very discontent and said that we had a prejudice against  \nhim.  Why did he have to treat us as his subordinates ?\nAnswer: disgust\nInput: I felt shame at the hurt I caused to my family especially my  \nparent father, shame of hurting people emotionally. A misconceived  \nself-blaming that didn\'t do me any good. Shame at being myself as  \nI am.\nAnswer: shame\nInput: When my co-resident opened the bathroom door while I was bathing  \ninside.\nAnswer: shame\nInput: China cannot let you give more lectures because you are needed in  \nthe specialist clinics. We are so backward in medicine.\nAnswer: shame\nInput: When I made an end on a relationship after three years.\nAnswer: shame\nInput: I once stole a shirt from the Department Store in which I work. I  \nhave been promoted to work in a very privileged section of the  \nstore. Their belief in my integrity makes me feel even guiltier.\nAnswer: guilt\nInput: Hurt someone\'s feelings unintentionally.\nAnswer: guilt\nInput: When I talked to another student about the notes she got last  \nsemester, not knowing that she got a lot of bad grades.\nAnswer: guilt\nInput: Being disloyal with persons I loved.\nAnswer: guilt\n'}
+  0%|          | 0/5 [00:00<?, ?it/s][transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10980.45it/s]
+
+fold 0 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+fold 0 greedy:   2%|▏         | 1/63 [00:00<00:41,  1.50it/s][A
+fold 0 greedy:   3%|▎         | 2/63 [00:00<00:24,  2.45it/s][A
+fold 0 greedy:   5%|▍         | 3/63 [00:01<00:19,  3.04it/s][A
+fold 0 greedy:   6%|▋         | 4/63 [00:01<00:17,  3.37it/s][A
+fold 0 greedy:   8%|▊         | 5/63 [00:01<00:15,  3.67it/s][A
+fold 0 greedy:  10%|▉         | 6/63 [00:01<00:14,  3.88it/s][A
+fold 0 greedy:  11%|█         | 7/63 [00:02<00:13,  4.05it/s][A
+fold 0 greedy:  13%|█▎        | 8/63 [00:02<00:13,  4.15it/s][A
+fold 0 greedy:  14%|█▍        | 9/63 [00:02<00:12,  4.22it/s][A
+fold 0 greedy:  16%|█▌        | 10/63 [00:02<00:12,  4.27it/s][A
+fold 0 greedy:  17%|█▋        | 11/63 [00:02<00:12,  4.31it/s][A
+fold 0 greedy:  19%|█▉        | 12/63 [00:03<00:11,  4.28it/s][A
+fold 0 greedy:  21%|██        | 13/63 [00:03<00:11,  4.33it/s][A
+fold 0 greedy:  22%|██▏       | 14/63 [00:03<00:11,  4.35it/s][A
+fold 0 greedy:  24%|██▍       | 15/63 [00:03<00:10,  4.37it/s][A
+fold 0 greedy:  25%|██▌       | 16/63 [00:04<00:10,  4.35it/s][A
+fold 0 greedy:  27%|██▋       | 17/63 [00:04<00:10,  4.38it/s][A
+fold 0 greedy:  29%|██▊       | 18/63 [00:04<00:10,  4.40it/s][A
+fold 0 greedy:  30%|███       | 19/63 [00:04<00:10,  4.39it/s][A
+fold 0 greedy:  32%|███▏      | 20/63 [00:05<00:09,  4.40it/s][A
+fold 0 greedy:  33%|███▎      | 21/63 [00:05<00:09,  4.32it/s][A
+fold 0 greedy:  35%|███▍      | 22/63 [00:05<00:09,  4.32it/s][A
+fold 0 greedy:  37%|███▋      | 23/63 [00:05<00:09,  4.14it/s][A
+fold 0 greedy:  38%|███▊      | 24/63 [00:05<00:09,  4.23it/s][A
+fold 0 greedy:  40%|███▉      | 25/63 [00:06<00:08,  4.28it/s][A
+fold 0 greedy:  41%|████▏     | 26/63 [00:06<00:08,  4.29it/s][A
+fold 0 greedy:  43%|████▎     | 27/63 [00:06<00:08,  4.31it/s][A
+fold 0 greedy:  44%|████▍     | 28/63 [00:06<00:08,  4.34it/s][A
+fold 0 greedy:  46%|████▌     | 29/63 [00:07<00:07,  4.36it/s][A
+fold 0 greedy:  48%|████▊     | 30/63 [00:07<00:07,  4.37it/s][A
+fold 0 greedy:  49%|████▉     | 31/63 [00:07<00:07,  4.20it/s][A
+fold 0 greedy:  51%|█████     | 32/63 [00:07<00:07,  4.26it/s][A
+fold 0 greedy:  52%|█████▏    | 33/63 [00:08<00:06,  4.32it/s][A
+fold 0 greedy:  54%|█████▍    | 34/63 [00:08<00:06,  4.35it/s][A
+fold 0 greedy:  56%|█████▌    | 35/63 [00:08<00:06,  4.37it/s][A
+fold 0 greedy:  57%|█████▋    | 36/63 [00:08<00:06,  4.35it/s][A
+fold 0 greedy:  59%|█████▊    | 37/63 [00:08<00:05,  4.39it/s][A
+fold 0 greedy:  60%|██████    | 38/63 [00:09<00:05,  4.40it/s][A
+fold 0 greedy:  62%|██████▏   | 39/63 [00:09<00:05,  4.40it/s][A
+fold 0 greedy:  63%|██████▎   | 40/63 [00:09<00:05,  4.42it/s][A
+fold 0 greedy:  65%|██████▌   | 41/63 [00:09<00:05,  4.29it/s][A
+fold 0 greedy:  67%|██████▋   | 42/63 [00:10<00:04,  4.32it/s][A
+fold 0 greedy:  68%|██████▊   | 43/63 [00:10<00:04,  4.34it/s][A
+fold 0 greedy:  70%|██████▉   | 44/63 [00:10<00:04,  4.35it/s][A
+fold 0 greedy:  71%|███████▏  | 45/63 [00:10<00:04,  4.37it/s][A
+fold 0 greedy:  73%|███████▎  | 46/63 [00:11<00:03,  4.37it/s][A
+fold 0 greedy:  75%|███████▍  | 47/63 [00:11<00:03,  4.39it/s][A
+fold 0 greedy:  76%|███████▌  | 48/63 [00:11<00:03,  4.39it/s][A
+fold 0 greedy:  78%|███████▊  | 49/63 [00:11<00:03,  4.40it/s][A
+fold 0 greedy:  79%|███████▉  | 50/63 [00:11<00:02,  4.42it/s][A
+fold 0 greedy:  81%|████████  | 51/63 [00:12<00:02,  4.39it/s][A
+fold 0 greedy:  83%|████████▎ | 52/63 [00:12<00:02,  4.39it/s][A
+fold 0 greedy:  84%|████████▍ | 53/63 [00:12<00:02,  4.40it/s][A
+fold 0 greedy:  86%|████████▌ | 54/63 [00:12<00:02,  4.40it/s][A
+fold 0 greedy:  87%|████████▋ | 55/63 [00:13<00:01,  4.43it/s][A
+fold 0 greedy:  89%|████████▉ | 56/63 [00:13<00:01,  4.43it/s][A
+fold 0 greedy:  90%|█████████ | 57/63 [00:13<00:01,  4.41it/s][A
+fold 0 greedy:  92%|█████████▏| 58/63 [00:13<00:01,  4.41it/s][A
+fold 0 greedy:  94%|█████████▎| 59/63 [00:13<00:00,  4.42it/s][A
+fold 0 greedy:  95%|█████████▌| 60/63 [00:14<00:00,  4.39it/s][A
+fold 0 greedy:  97%|█████████▋| 61/63 [00:14<00:00,  4.41it/s][A
+fold 0 greedy:  98%|█████████▊| 62/63 [00:14<00:00,  4.43it/s][A
+fold 0 greedy: 100%|██████████| 63/63 [00:14<00:00,  4.80it/s][Afold 0 greedy: 100%|██████████| 63/63 [00:14<00:00,  4.25it/s]
+
+fold 0 retry 1:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 0 retry 1: 100%|██████████| 1/1 [00:00<00:00,  5.12it/s][Afold 0 retry 1: 100%|██████████| 1/1 [00:00<00:00,  5.11it/s]
+
+fold 0 retry 2:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 0 retry 2: 100%|██████████| 1/1 [00:00<00:00,  7.80it/s][Afold 0 retry 2: 100%|██████████| 1/1 [00:00<00:00,  7.78it/s]
+
+fold 0 retry 3:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 0 retry 3: 100%|██████████| 1/1 [00:00<00:00,  9.29it/s][Afold 0 retry 3: 100%|██████████| 1/1 [00:00<00:00,  9.27it/s]
+ 20%|██        | 1/5 [00:17<01:09, 17.32s/it]
+fold 1 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 1 greedy:   2%|▏         | 1/63 [00:00<00:16,  3.86it/s][A
+fold 1 greedy:   3%|▎         | 2/63 [00:00<00:15,  3.94it/s][A
+fold 1 greedy:   5%|▍         | 3/63 [00:00<00:15,  3.90it/s][A
+fold 1 greedy:   6%|▋         | 4/63 [00:01<00:15,  3.83it/s][A
+fold 1 greedy:   8%|▊         | 5/63 [00:01<00:14,  3.88it/s][A
+fold 1 greedy:  10%|▉         | 6/63 [00:01<00:14,  3.89it/s][A
+fold 1 greedy:  11%|█         | 7/63 [00:01<00:14,  3.93it/s][A
+fold 1 greedy:  13%|█▎        | 8/63 [00:02<00:13,  3.94it/s][A
+fold 1 greedy:  14%|█▍        | 9/63 [00:02<00:13,  3.95it/s][A
+fold 1 greedy:  16%|█▌        | 10/63 [00:02<00:13,  3.96it/s][A
+fold 1 greedy:  17%|█▋        | 11/63 [00:02<00:13,  3.96it/s][A
+fold 1 greedy:  19%|█▉        | 12/63 [00:03<00:12,  3.93it/s][A
+fold 1 greedy:  21%|██        | 13/63 [00:03<00:12,  3.95it/s][A
+fold 1 greedy:  22%|██▏       | 14/63 [00:03<00:12,  3.96it/s][A
+fold 1 greedy:  24%|██▍       | 15/63 [00:03<00:12,  3.94it/s][A
+fold 1 greedy:  25%|██▌       | 16/63 [00:04<00:11,  3.93it/s][A
+fold 1 greedy:  27%|██▋       | 17/63 [00:04<00:11,  3.96it/s][A
+fold 1 greedy:  29%|██▊       | 18/63 [00:04<00:11,  3.97it/s][A
+fold 1 greedy:  30%|███       | 19/63 [00:04<00:11,  3.94it/s][A
+fold 1 greedy:  32%|███▏      | 20/63 [00:05<00:10,  3.96it/s][A
+fold 1 greedy:  33%|███▎      | 21/63 [00:05<00:10,  3.92it/s][A
+fold 1 greedy:  35%|███▍      | 22/63 [00:05<00:10,  3.93it/s][A
+fold 1 greedy:  37%|███▋      | 23/63 [00:05<00:10,  3.76it/s][A
+fold 1 greedy:  38%|███▊      | 24/63 [00:06<00:10,  3.83it/s][A
+fold 1 greedy:  40%|███▉      | 25/63 [00:06<00:09,  3.87it/s][A
+fold 1 greedy:  41%|████▏     | 26/63 [00:06<00:09,  3.88it/s][A
+fold 1 greedy:  43%|████▎     | 27/63 [00:06<00:09,  3.91it/s][A
+fold 1 greedy:  44%|████▍     | 28/63 [00:07<00:08,  3.93it/s][A
+fold 1 greedy:  46%|████▌     | 29/63 [00:07<00:08,  3.94it/s][A
+fold 1 greedy:  48%|████▊     | 30/63 [00:07<00:08,  3.95it/s][A
+fold 1 greedy:  49%|████▉     | 31/63 [00:07<00:08,  3.79it/s][A
+fold 1 greedy:  51%|█████     | 32/63 [00:08<00:08,  3.85it/s][A
+fold 1 greedy:  52%|█████▏    | 33/63 [00:08<00:07,  3.89it/s][A
+fold 1 greedy:  54%|█████▍    | 34/63 [00:08<00:07,  3.92it/s][A
+fold 1 greedy:  56%|█████▌    | 35/63 [00:08<00:07,  3.94it/s][A
+fold 1 greedy:  57%|█████▋    | 36/63 [00:09<00:06,  3.91it/s][A
+fold 1 greedy:  59%|█████▊    | 37/63 [00:09<00:06,  3.94it/s][A
+fold 1 greedy:  60%|██████    | 38/63 [00:09<00:06,  3.95it/s][A
+fold 1 greedy:  62%|██████▏   | 39/63 [00:09<00:06,  3.93it/s][A
+fold 1 greedy:  63%|██████▎   | 40/63 [00:10<00:05,  3.95it/s][A
+fold 1 greedy:  65%|██████▌   | 41/63 [00:10<00:05,  3.85it/s][A
+fold 1 greedy:  67%|██████▋   | 42/63 [00:10<00:05,  3.88it/s][A
+fold 1 greedy:  68%|██████▊   | 43/63 [00:10<00:05,  3.91it/s][A
+fold 1 greedy:  70%|██████▉   | 44/63 [00:11<00:04,  3.91it/s][A
+fold 1 greedy:  71%|███████▏  | 45/63 [00:11<00:04,  3.92it/s][A
+fold 1 greedy:  73%|███████▎  | 46/63 [00:11<00:04,  3.94it/s][A
+fold 1 greedy:  75%|███████▍  | 47/63 [00:12<00:04,  3.95it/s][A
+fold 1 greedy:  76%|███████▌  | 48/63 [00:12<00:03,  3.94it/s][A
+fold 1 greedy:  78%|███████▊  | 49/63 [00:12<00:03,  3.92it/s][A
+fold 1 greedy:  79%|███████▉  | 50/63 [00:12<00:03,  3.95it/s][A
+fold 1 greedy:  81%|████████  | 51/63 [00:13<00:03,  3.93it/s][A
+fold 1 greedy:  83%|████████▎ | 52/63 [00:13<00:02,  3.94it/s][A
+fold 1 greedy:  84%|████████▍ | 53/63 [00:13<00:02,  3.95it/s][A
+fold 1 greedy:  86%|████████▌ | 54/63 [00:13<00:02,  3.93it/s][A
+fold 1 greedy:  87%|████████▋ | 55/63 [00:14<00:02,  3.96it/s][A
+fold 1 greedy:  89%|████████▉ | 56/63 [00:14<00:01,  3.97it/s][A
+fold 1 greedy:  90%|█████████ | 57/63 [00:14<00:01,  3.95it/s][A
+fold 1 greedy:  92%|█████████▏| 58/63 [00:14<00:01,  3.95it/s][A
+fold 1 greedy:  94%|█████████▎| 59/63 [00:15<00:01,  3.96it/s][A
+fold 1 greedy:  95%|█████████▌| 60/63 [00:15<00:00,  3.94it/s][A
+fold 1 greedy:  97%|█████████▋| 61/63 [00:15<00:00,  3.96it/s][A
+fold 1 greedy:  98%|█████████▊| 62/63 [00:15<00:00,  3.97it/s][A
+fold 1 greedy: 100%|██████████| 63/63 [00:15<00:00,  4.34it/s][Afold 1 greedy: 100%|██████████| 63/63 [00:15<00:00,  3.94it/s]
+
+fold 1 retry 1:   0%|          | 0/1 [00:00<?, ?it/s][Afold 1 retry 1: 100%|██████████| 1/1 [00:00<00:00, 17.77it/s]
+
+fold 1 retry 2:   0%|          | 0/1 [00:00<?, ?it/s][Afold 1 retry 2: 100%|██████████| 1/1 [00:00<00:00, 17.97it/s]
+
+fold 1 retry 3:   0%|          | 0/1 [00:00<?, ?it/s][Afold 1 retry 3: 100%|██████████| 1/1 [00:00<00:00, 14.80it/s]
+ 40%|████      | 2/5 [00:33<00:49, 16.64s/it]
+fold 2 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 2 greedy:   2%|▏         | 1/63 [00:00<00:14,  4.30it/s][A
+fold 2 greedy:   3%|▎         | 2/63 [00:00<00:13,  4.39it/s][A
+fold 2 greedy:   5%|▍         | 3/63 [00:00<00:13,  4.35it/s][A
+fold 2 greedy:   6%|▋         | 4/63 [00:00<00:13,  4.24it/s][A
+fold 2 greedy:   8%|▊         | 5/63 [00:01<00:13,  4.30it/s][A
+fold 2 greedy:  10%|▉         | 6/63 [00:01<00:13,  4.34it/s][A
+fold 2 greedy:  11%|█         | 7/63 [00:01<00:12,  4.39it/s][A
+fold 2 greedy:  13%|█▎        | 8/63 [00:01<00:12,  4.39it/s][A
+fold 2 greedy:  14%|█▍        | 9/63 [00:02<00:12,  4.40it/s][A
+fold 2 greedy:  16%|█▌        | 10/63 [00:02<00:12,  4.41it/s][A
+fold 2 greedy:  17%|█▋        | 11/63 [00:02<00:11,  4.42it/s][A
+fold 2 greedy:  19%|█▉        | 12/63 [00:02<00:11,  4.38it/s][A
+fold 2 greedy:  21%|██        | 13/63 [00:02<00:11,  4.42it/s][A
+fold 2 greedy:  22%|██▏       | 14/63 [00:03<00:11,  4.43it/s][A
+fold 2 greedy:  24%|██▍       | 15/63 [00:03<00:10,  4.41it/s][A
+fold 2 greedy:  25%|██▌       | 16/63 [00:03<00:10,  4.40it/s][A
+fold 2 greedy:  27%|██▋       | 17/63 [00:03<00:10,  4.43it/s][A
+fold 2 greedy:  29%|██▊       | 18/63 [00:04<00:10,  4.44it/s][A
+fold 2 greedy:  30%|███       | 19/63 [00:04<00:09,  4.41it/s][A
+fold 2 greedy:  32%|███▏      | 20/63 [00:04<00:09,  4.43it/s][A
+fold 2 greedy:  33%|███▎      | 21/63 [00:04<00:09,  4.36it/s][A
+fold 2 greedy:  35%|███▍      | 22/63 [00:05<00:09,  4.37it/s][A
+fold 2 greedy:  37%|███▋      | 23/63 [00:05<00:09,  4.17it/s][A
+fold 2 greedy:  38%|███▊      | 24/63 [00:05<00:09,  4.26it/s][A
+fold 2 greedy:  40%|███▉      | 25/63 [00:05<00:08,  4.30it/s][A
+fold 2 greedy:  41%|████▏     | 26/63 [00:05<00:08,  4.31it/s][A
+fold 2 greedy:  43%|████▎     | 27/63 [00:06<00:08,  4.35it/s][A
+fold 2 greedy:  44%|████▍     | 28/63 [00:06<00:07,  4.38it/s][A
+fold 2 greedy:  46%|████▌     | 29/63 [00:06<00:07,  4.38it/s][A
+fold 2 greedy:  48%|████▊     | 30/63 [00:06<00:07,  4.38it/s][A
+fold 2 greedy:  49%|████▉     | 31/63 [00:07<00:07,  4.21it/s][A
+fold 2 greedy:  51%|█████     | 32/63 [00:07<00:07,  4.27it/s][A
+fold 2 greedy:  52%|█████▏    | 33/63 [00:07<00:06,  4.32it/s][A
+fold 2 greedy:  54%|█████▍    | 34/63 [00:07<00:06,  4.36it/s][A
+fold 2 greedy:  56%|█████▌    | 35/63 [00:08<00:06,  4.39it/s][A
+fold 2 greedy:  57%|█████▋    | 36/63 [00:08<00:06,  4.36it/s][A
+fold 2 greedy:  59%|█████▊    | 37/63 [00:08<00:05,  4.38it/s][A
+fold 2 greedy:  60%|██████    | 38/63 [00:08<00:05,  4.40it/s][A
+fold 2 greedy:  62%|██████▏   | 39/63 [00:08<00:05,  4.40it/s][A
+fold 2 greedy:  63%|██████▎   | 40/63 [00:09<00:05,  4.42it/s][A
+fold 2 greedy:  65%|██████▌   | 41/63 [00:09<00:05,  4.30it/s][A
+fold 2 greedy:  67%|██████▋   | 42/63 [00:09<00:04,  4.33it/s][A
+fold 2 greedy:  68%|██████▊   | 43/63 [00:09<00:04,  4.36it/s][A
+fold 2 greedy:  70%|██████▉   | 44/63 [00:10<00:04,  4.37it/s][A
+fold 2 greedy:  71%|███████▏  | 45/63 [00:10<00:04,  4.38it/s][A
+fold 2 greedy:  73%|███████▎  | 46/63 [00:10<00:03,  4.39it/s][A
+fold 2 greedy:  75%|███████▍  | 47/63 [00:10<00:03,  4.54it/s][A
+fold 2 greedy:  76%|███████▌  | 48/63 [00:10<00:03,  4.50it/s][A
+fold 2 greedy:  78%|███████▊  | 49/63 [00:11<00:03,  4.46it/s][A
+fold 2 greedy:  79%|███████▉  | 50/63 [00:11<00:02,  4.47it/s][A
+fold 2 greedy:  81%|████████  | 51/63 [00:11<00:02,  4.44it/s][A
+fold 2 greedy:  83%|████████▎ | 52/63 [00:11<00:02,  4.42it/s][A
+fold 2 greedy:  84%|████████▍ | 53/63 [00:12<00:02,  4.43it/s][A
+fold 2 greedy:  86%|████████▌ | 54/63 [00:12<00:02,  4.42it/s][A
+fold 2 greedy:  87%|████████▋ | 55/63 [00:12<00:01,  4.45it/s][A
+fold 2 greedy:  89%|████████▉ | 56/63 [00:12<00:01,  4.45it/s][A
+fold 2 greedy:  90%|█████████ | 57/63 [00:13<00:01,  4.43it/s][A
+fold 2 greedy:  92%|█████████▏| 58/63 [00:13<00:01,  4.43it/s][A
+fold 2 greedy:  94%|█████████▎| 59/63 [00:13<00:00,  4.43it/s][A
+fold 2 greedy:  95%|█████████▌| 60/63 [00:13<00:00,  4.42it/s][A
+fold 2 greedy:  97%|█████████▋| 61/63 [00:13<00:00,  4.43it/s][A
+fold 2 greedy:  98%|█████████▊| 62/63 [00:14<00:00,  4.58it/s][A
+fold 2 greedy: 100%|██████████| 63/63 [00:14<00:00,  4.94it/s][Afold 2 greedy: 100%|██████████| 63/63 [00:14<00:00,  4.41it/s]
+
+fold 2 retry 1:   0%|          | 0/1 [00:00<?, ?it/s][Afold 2 retry 1: 100%|██████████| 1/1 [00:00<00:00, 10.92it/s]
+
+fold 2 retry 2:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 2 retry 2: 100%|██████████| 1/1 [00:00<00:00,  9.43it/s][Afold 2 retry 2: 100%|██████████| 1/1 [00:00<00:00,  9.42it/s]
+
+fold 2 retry 3:   0%|          | 0/1 [00:00<?, ?it/s][Afold 2 retry 3: 100%|██████████| 1/1 [00:00<00:00, 15.30it/s]
+ 60%|██████    | 3/5 [00:48<00:31, 15.69s/it]
+fold 3 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 3 greedy:   2%|▏         | 1/63 [00:00<00:15,  3.99it/s][A
+fold 3 greedy:   3%|▎         | 2/63 [00:00<00:15,  4.06it/s][A
+fold 3 greedy:   5%|▍         | 3/63 [00:00<00:14,  4.02it/s][A
+fold 3 greedy:   6%|▋         | 4/63 [00:01<00:14,  3.94it/s][A
+fold 3 greedy:   8%|▊         | 5/63 [00:01<00:14,  3.98it/s][A
+fold 3 greedy:  10%|▉         | 6/63 [00:01<00:14,  4.00it/s][A
+fold 3 greedy:  11%|█         | 7/63 [00:01<00:13,  4.02it/s][A
+fold 3 greedy:  13%|█▎        | 8/63 [00:01<00:13,  4.03it/s][A
+fold 3 greedy:  14%|█▍        | 9/63 [00:02<00:13,  4.03it/s][A
+fold 3 greedy:  16%|█▌        | 10/63 [00:02<00:13,  4.05it/s][A
+fold 3 greedy:  17%|█▋        | 11/63 [00:02<00:12,  4.05it/s][A
+fold 3 greedy:  19%|█▉        | 12/63 [00:02<00:12,  4.03it/s][A
+fold 3 greedy:  21%|██        | 13/63 [00:03<00:12,  4.07it/s][A
+fold 3 greedy:  22%|██▏       | 14/63 [00:03<00:11,  4.09it/s][A
+fold 3 greedy:  24%|██▍       | 15/63 [00:03<00:11,  4.07it/s][A
+fold 3 greedy:  25%|██▌       | 16/63 [00:03<00:11,  4.05it/s][A
+fold 3 greedy:  27%|██▋       | 17/63 [00:04<00:11,  4.07it/s][A
+fold 3 greedy:  29%|██▊       | 18/63 [00:04<00:10,  4.09it/s][A
+fold 3 greedy:  30%|███       | 19/63 [00:04<00:10,  4.06it/s][A
+fold 3 greedy:  32%|███▏      | 20/63 [00:04<00:10,  4.09it/s][A
+fold 3 greedy:  33%|███▎      | 21/63 [00:05<00:10,  4.05it/s][A
+fold 3 greedy:  35%|███▍      | 22/63 [00:05<00:10,  4.03it/s][A
+fold 3 greedy:  37%|███▋      | 23/63 [00:05<00:10,  3.86it/s][A
+fold 3 greedy:  38%|███▊      | 24/63 [00:05<00:09,  3.95it/s][A
+fold 3 greedy:  40%|███▉      | 25/63 [00:06<00:09,  3.98it/s][A
+fold 3 greedy:  41%|████▏     | 26/63 [00:06<00:09,  3.99it/s][A
+fold 3 greedy:  43%|████▎     | 27/63 [00:06<00:08,  4.03it/s][A
+fold 3 greedy:  44%|████▍     | 28/63 [00:06<00:08,  4.03it/s][A
+fold 3 greedy:  46%|████▌     | 29/63 [00:07<00:08,  4.03it/s][A
+fold 3 greedy:  48%|████▊     | 30/63 [00:07<00:08,  4.03it/s][A
+fold 3 greedy:  49%|████▉     | 31/63 [00:07<00:08,  3.88it/s][A
+fold 3 greedy:  51%|█████     | 32/63 [00:07<00:07,  3.94it/s][A
+fold 3 greedy:  52%|█████▏    | 33/63 [00:08<00:07,  3.99it/s][A
+fold 3 greedy:  54%|█████▍    | 34/63 [00:08<00:07,  4.00it/s][A
+fold 3 greedy:  56%|█████▌    | 35/63 [00:08<00:06,  4.04it/s][A
+fold 3 greedy:  57%|█████▋    | 36/63 [00:08<00:06,  4.02it/s][A
+fold 3 greedy:  59%|█████▊    | 37/63 [00:09<00:06,  4.05it/s][A
+fold 3 greedy:  60%|██████    | 38/63 [00:09<00:06,  4.06it/s][A
+fold 3 greedy:  62%|██████▏   | 39/63 [00:09<00:05,  4.06it/s][A
+fold 3 greedy:  63%|██████▎   | 40/63 [00:09<00:05,  4.08it/s][A
+fold 3 greedy:  65%|██████▌   | 41/63 [00:10<00:05,  3.98it/s][A
+fold 3 greedy:  67%|██████▋   | 42/63 [00:10<00:05,  4.00it/s][A
+fold 3 greedy:  68%|██████▊   | 43/63 [00:10<00:04,  4.02it/s][A
+fold 3 greedy:  70%|██████▉   | 44/63 [00:10<00:04,  4.01it/s][A
+fold 3 greedy:  71%|███████▏  | 45/63 [00:11<00:04,  4.03it/s][A
+fold 3 greedy:  73%|███████▎  | 46/63 [00:11<00:04,  4.04it/s][A
+fold 3 greedy:  75%|███████▍  | 47/63 [00:11<00:03,  4.07it/s][A
+fold 3 greedy:  76%|███████▌  | 48/63 [00:11<00:03,  4.06it/s][A
+fold 3 greedy:  78%|███████▊  | 49/63 [00:12<00:03,  4.04it/s][A
+fold 3 greedy:  79%|███████▉  | 50/63 [00:12<00:03,  4.07it/s][A
+fold 3 greedy:  81%|████████  | 51/63 [00:12<00:02,  4.04it/s][A
+fold 3 greedy:  83%|████████▎ | 52/63 [00:12<00:02,  4.04it/s][A
+fold 3 greedy:  84%|████████▍ | 53/63 [00:13<00:02,  4.05it/s][A
+fold 3 greedy:  86%|████████▌ | 54/63 [00:13<00:02,  4.05it/s][A
+fold 3 greedy:  87%|████████▋ | 55/63 [00:13<00:01,  4.09it/s][A
+fold 3 greedy:  89%|████████▉ | 56/63 [00:13<00:01,  4.07it/s][A
+fold 3 greedy:  90%|█████████ | 57/63 [00:14<00:01,  4.06it/s][A
+fold 3 greedy:  92%|█████████▏| 58/63 [00:14<00:01,  4.06it/s][A
+fold 3 greedy:  94%|█████████▎| 59/63 [00:14<00:00,  4.08it/s][A
+fold 3 greedy:  95%|█████████▌| 60/63 [00:14<00:00,  4.07it/s][A
+fold 3 greedy:  97%|█████████▋| 61/63 [00:15<00:00,  4.08it/s][A
+fold 3 greedy:  98%|█████████▊| 62/63 [00:15<00:00,  4.21it/s][A
+fold 3 greedy: 100%|██████████| 63/63 [00:15<00:00,  4.56it/s][Afold 3 greedy: 100%|██████████| 63/63 [00:15<00:00,  4.06it/s]
+
+fold 3 retry 1:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 3 retry 1: 100%|██████████| 1/1 [00:00<00:00,  6.50it/s][Afold 3 retry 1: 100%|██████████| 1/1 [00:00<00:00,  6.49it/s]
+
+fold 3 retry 2:   0%|          | 0/1 [00:00<?, ?it/s][Afold 3 retry 2: 100%|██████████| 1/1 [00:00<00:00, 10.00it/s]
+
+fold 3 retry 3:   0%|          | 0/1 [00:00<?, ?it/s][Afold 3 retry 3: 100%|██████████| 1/1 [00:00<00:00, 12.85it/s]
+ 80%|████████  | 4/5 [01:03<00:15, 15.76s/it]
+fold 4 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 4 greedy:   2%|▏         | 1/63 [00:00<00:16,  3.74it/s][A
+fold 4 greedy:   3%|▎         | 2/63 [00:00<00:16,  3.79it/s][A
+fold 4 greedy:   5%|▍         | 3/63 [00:00<00:15,  3.75it/s][A
+fold 4 greedy:   6%|▋         | 4/63 [00:01<00:16,  3.66it/s][A
+fold 4 greedy:   8%|▊         | 5/63 [00:01<00:15,  3.70it/s][A
+fold 4 greedy:  10%|▉         | 6/63 [00:01<00:15,  3.73it/s][A
+fold 4 greedy:  11%|█         | 7/63 [00:01<00:14,  3.76it/s][A
+fold 4 greedy:  13%|█▎        | 8/63 [00:02<00:14,  3.77it/s][A
+fold 4 greedy:  14%|█▍        | 9/63 [00:02<00:14,  3.79it/s][A
+fold 4 greedy:  16%|█▌        | 10/63 [00:02<00:13,  3.79it/s][A
+fold 4 greedy:  17%|█▋        | 11/63 [00:02<00:13,  3.80it/s][A
+fold 4 greedy:  19%|█▉        | 12/63 [00:03<00:13,  3.78it/s][A
+fold 4 greedy:  21%|██        | 13/63 [00:03<00:13,  3.81it/s][A
+fold 4 greedy:  22%|██▏       | 14/63 [00:03<00:12,  3.82it/s][A
+fold 4 greedy:  24%|██▍       | 15/63 [00:03<00:12,  3.81it/s][A
+fold 4 greedy:  25%|██▌       | 16/63 [00:04<00:12,  3.81it/s][A
+fold 4 greedy:  27%|██▋       | 17/63 [00:04<00:12,  3.83it/s][A
+fold 4 greedy:  29%|██▊       | 18/63 [00:04<00:11,  3.83it/s][A
+fold 4 greedy:  30%|███       | 19/63 [00:05<00:11,  3.80it/s][A
+fold 4 greedy:  32%|███▏      | 20/63 [00:05<00:11,  3.81it/s][A
+fold 4 greedy:  33%|███▎      | 21/63 [00:05<00:11,  3.77it/s][A
+fold 4 greedy:  35%|███▍      | 22/63 [00:05<00:10,  3.76it/s][A
+fold 4 greedy:  37%|███▋      | 23/63 [00:06<00:11,  3.61it/s][A
+fold 4 greedy:  38%|███▊      | 24/63 [00:06<00:10,  3.67it/s][A
+fold 4 greedy:  40%|███▉      | 25/63 [00:06<00:10,  3.71it/s][A
+fold 4 greedy:  41%|████▏     | 26/63 [00:06<00:09,  3.72it/s][A
+fold 4 greedy:  43%|████▎     | 27/63 [00:07<00:09,  3.76it/s][A
+fold 4 greedy:  44%|████▍     | 28/63 [00:07<00:09,  3.77it/s][A
+fold 4 greedy:  46%|████▌     | 29/63 [00:07<00:09,  3.78it/s][A
+fold 4 greedy:  48%|████▊     | 30/63 [00:07<00:08,  3.79it/s][A
+fold 4 greedy:  49%|████▉     | 31/63 [00:08<00:08,  3.66it/s][A
+fold 4 greedy:  51%|█████     | 32/63 [00:08<00:08,  3.70it/s][A
+fold 4 greedy:  52%|█████▏    | 33/63 [00:08<00:08,  3.74it/s][A
+fold 4 greedy:  54%|█████▍    | 34/63 [00:09<00:07,  3.76it/s][A
+fold 4 greedy:  56%|█████▌    | 35/63 [00:09<00:07,  3.78it/s][A
+fold 4 greedy:  57%|█████▋    | 36/63 [00:09<00:07,  3.77it/s][A
+fold 4 greedy:  59%|█████▊    | 37/63 [00:09<00:06,  3.78it/s][A
+fold 4 greedy:  60%|██████    | 38/63 [00:10<00:06,  3.78it/s][A
+fold 4 greedy:  62%|██████▏   | 39/63 [00:10<00:06,  3.78it/s][A
+fold 4 greedy:  63%|██████▎   | 40/63 [00:10<00:06,  3.80it/s][A
+fold 4 greedy:  65%|██████▌   | 41/63 [00:10<00:05,  3.70it/s][A
+fold 4 greedy:  67%|██████▋   | 42/63 [00:11<00:05,  3.73it/s][A
+fold 4 greedy:  68%|██████▊   | 43/63 [00:11<00:05,  3.75it/s][A
+fold 4 greedy:  70%|██████▉   | 44/63 [00:11<00:05,  3.76it/s][A
+fold 4 greedy:  71%|███████▏  | 45/63 [00:11<00:04,  3.78it/s][A
+fold 4 greedy:  73%|███████▎  | 46/63 [00:12<00:04,  3.79it/s][A
+fold 4 greedy:  75%|███████▍  | 47/63 [00:12<00:04,  3.80it/s][A
+fold 4 greedy:  76%|███████▌  | 48/63 [00:12<00:03,  3.80it/s][A
+fold 4 greedy:  78%|███████▊  | 49/63 [00:13<00:03,  3.79it/s][A
+fold 4 greedy:  79%|███████▉  | 50/63 [00:13<00:03,  3.81it/s][A
+fold 4 greedy:  81%|████████  | 51/63 [00:13<00:03,  3.78it/s][A
+fold 4 greedy:  83%|████████▎ | 52/63 [00:13<00:02,  3.78it/s][A
+fold 4 greedy:  84%|████████▍ | 53/63 [00:14<00:02,  3.80it/s][A
+fold 4 greedy:  86%|████████▌ | 54/63 [00:14<00:02,  3.80it/s][A
+fold 4 greedy:  87%|████████▋ | 55/63 [00:14<00:02,  3.82it/s][A
+fold 4 greedy:  89%|████████▉ | 56/63 [00:14<00:01,  3.81it/s][A
+fold 4 greedy:  90%|█████████ | 57/63 [00:15<00:01,  3.81it/s][A
+fold 4 greedy:  92%|█████████▏| 58/63 [00:15<00:01,  3.81it/s][A
+fold 4 greedy:  94%|█████████▎| 59/63 [00:15<00:01,  3.82it/s][A
+fold 4 greedy:  95%|█████████▌| 60/63 [00:15<00:00,  3.79it/s][A
+fold 4 greedy:  97%|█████████▋| 61/63 [00:16<00:00,  3.80it/s][A
+fold 4 greedy:  98%|█████████▊| 62/63 [00:16<00:00,  3.82it/s][A
+fold 4 greedy: 100%|██████████| 63/63 [00:16<00:00,  4.18it/s][Afold 4 greedy: 100%|██████████| 63/63 [00:16<00:00,  3.79it/s]
+
+fold 4 retry 1:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 4 retry 1: 100%|██████████| 1/1 [00:00<00:00,  9.74it/s][Afold 4 retry 1: 100%|██████████| 1/1 [00:00<00:00,  9.72it/s]
+
+fold 4 retry 2:   0%|          | 0/1 [00:00<?, ?it/s][A
+fold 4 retry 2: 100%|██████████| 1/1 [00:00<00:00,  8.98it/s][Afold 4 retry 2: 100%|██████████| 1/1 [00:00<00:00,  8.97it/s]
+100%|██████████| 5/5 [01:20<00:00, 16.15s/it]100%|██████████| 5/5 [01:20<00:00, 16.15s/it]
+  0%|          | 0/5 [00:00<?, ?it/s][transformers] `torch_dtype` is deprecated! Use `dtype` instead!
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10811.21it/s]
+
+fold 0 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A[transformers] The following generation flags are not valid and may be ignored: ['temperature', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+
+fold 0 greedy:   2%|▏         | 1/63 [00:00<00:40,  1.54it/s][A
+fold 0 greedy:   3%|▎         | 2/63 [00:00<00:21,  2.77it/s][A
+fold 0 greedy:   5%|▍         | 3/63 [00:00<00:16,  3.73it/s][A
+fold 0 greedy:   6%|▋         | 4/63 [00:01<00:13,  4.43it/s][A
+fold 0 greedy:   8%|▊         | 5/63 [00:01<00:11,  4.97it/s][A
+fold 0 greedy:  10%|▉         | 6/63 [00:01<00:10,  5.38it/s][A
+fold 0 greedy:  11%|█         | 7/63 [00:01<00:09,  5.68it/s][A
+fold 0 greedy:  13%|█▎        | 8/63 [00:01<00:08,  6.33it/s][A
+fold 0 greedy:  14%|█▍        | 9/63 [00:01<00:07,  6.87it/s][A
+fold 0 greedy:  16%|█▌        | 10/63 [00:01<00:07,  7.27it/s][A
+fold 0 greedy:  17%|█▋        | 11/63 [00:02<00:06,  7.46it/s][A
+fold 0 greedy:  19%|█▉        | 12/63 [00:02<00:07,  7.06it/s][A
+fold 0 greedy:  21%|██        | 13/63 [00:02<00:07,  6.83it/s][A
+fold 0 greedy:  22%|██▏       | 14/63 [00:02<00:07,  6.69it/s][A
+fold 0 greedy:  24%|██▍       | 15/63 [00:02<00:06,  7.10it/s][A
+fold 0 greedy:  25%|██▌       | 16/63 [00:02<00:06,  6.85it/s][A
+fold 0 greedy:  27%|██▋       | 17/63 [00:02<00:06,  7.23it/s][A
+fold 0 greedy:  29%|██▊       | 18/63 [00:03<00:05,  7.55it/s][A
+fold 0 greedy:  30%|███       | 19/63 [00:03<00:06,  7.17it/s][A
+fold 0 greedy:  32%|███▏      | 20/63 [00:03<00:06,  6.92it/s][A
+fold 0 greedy:  33%|███▎      | 21/63 [00:03<00:06,  6.70it/s][A
+fold 0 greedy:  35%|███▍      | 22/63 [00:03<00:06,  6.58it/s][A
+fold 0 greedy:  37%|███▋      | 23/63 [00:03<00:06,  6.28it/s][A
+fold 0 greedy:  38%|███▊      | 24/63 [00:04<00:06,  6.31it/s][A
+fold 0 greedy:  40%|███▉      | 25/63 [00:04<00:05,  6.35it/s][A
+fold 0 greedy:  41%|████▏     | 26/63 [00:04<00:05,  6.36it/s][A
+fold 0 greedy:  43%|████▎     | 27/63 [00:04<00:05,  6.38it/s][A
+fold 0 greedy:  44%|████▍     | 28/63 [00:04<00:05,  6.38it/s][A
+fold 0 greedy:  46%|████▌     | 29/63 [00:04<00:04,  6.86it/s][A
+fold 0 greedy:  48%|████▊     | 30/63 [00:04<00:04,  6.71it/s][A
+fold 0 greedy:  49%|████▉     | 31/63 [00:05<00:05,  6.39it/s][A
+fold 0 greedy:  51%|█████     | 32/63 [00:05<00:04,  6.39it/s][A
+fold 0 greedy:  52%|█████▏    | 33/63 [00:05<00:04,  6.40it/s][A
+fold 0 greedy:  54%|█████▍    | 34/63 [00:05<00:04,  6.40it/s][A
+fold 0 greedy:  56%|█████▌    | 35/63 [00:05<00:04,  6.40it/s][A
+fold 0 greedy:  57%|█████▋    | 36/63 [00:05<00:03,  6.89it/s][A
+fold 0 greedy:  59%|█████▊    | 37/63 [00:06<00:03,  6.76it/s][A
+fold 0 greedy:  60%|██████    | 38/63 [00:06<00:03,  6.66it/s][A
+fold 0 greedy:  62%|██████▏   | 39/63 [00:06<00:03,  6.59it/s][A
+fold 0 greedy:  63%|██████▎   | 40/63 [00:06<00:03,  7.04it/s][A
+fold 0 greedy:  65%|██████▌   | 41/63 [00:06<00:03,  6.73it/s][A
+fold 0 greedy:  67%|██████▋   | 42/63 [00:06<00:03,  6.64it/s][A
+fold 0 greedy:  68%|██████▊   | 43/63 [00:06<00:03,  6.56it/s][A
+fold 0 greedy:  70%|██████▉   | 44/63 [00:07<00:02,  6.49it/s][A
+fold 0 greedy:  71%|███████▏  | 45/63 [00:07<00:02,  6.46it/s][A
+fold 0 greedy:  73%|███████▎  | 46/63 [00:07<00:02,  6.45it/s][A
+fold 0 greedy:  75%|███████▍  | 47/63 [00:07<00:02,  6.93it/s][A
+fold 0 greedy:  76%|███████▌  | 48/63 [00:07<00:02,  6.76it/s][A
+fold 0 greedy:  78%|███████▊  | 49/63 [00:07<00:02,  6.63it/s][A
+fold 0 greedy:  79%|███████▉  | 50/63 [00:07<00:01,  6.54it/s][A
+fold 0 greedy:  81%|████████  | 51/63 [00:08<00:01,  6.49it/s][A
+fold 0 greedy:  83%|████████▎ | 52/63 [00:08<00:01,  6.46it/s][A
+fold 0 greedy:  84%|████████▍ | 53/63 [00:08<00:01,  6.46it/s][A
+fold 0 greedy:  86%|████████▌ | 54/63 [00:08<00:01,  6.45it/s][A
+fold 0 greedy:  87%|████████▋ | 55/63 [00:08<00:01,  6.44it/s][A
+fold 0 greedy:  89%|████████▉ | 56/63 [00:08<00:01,  6.44it/s][A
+fold 0 greedy:  90%|█████████ | 57/63 [00:09<00:00,  6.44it/s][A
+fold 0 greedy:  92%|█████████▏| 58/63 [00:09<00:00,  6.44it/s][A
+fold 0 greedy:  94%|█████████▎| 59/63 [00:09<00:00,  6.44it/s][A
+fold 0 greedy:  95%|█████████▌| 60/63 [00:09<00:00,  6.43it/s][A
+fold 0 greedy:  97%|█████████▋| 61/63 [00:09<00:00,  6.41it/s][A
+fold 0 greedy:  98%|█████████▊| 62/63 [00:09<00:00,  6.41it/s][A
+fold 0 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.43it/s][Afold 0 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.30it/s]
+ 20%|██        | 1/5 [00:12<00:48, 12.22s/it]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10804.01it/s]
+
+fold 1 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 1 greedy:   2%|▏         | 1/63 [00:00<00:07,  7.82it/s][A
+fold 1 greedy:   3%|▎         | 2/63 [00:00<00:08,  6.91it/s][A
+fold 1 greedy:   5%|▍         | 3/63 [00:00<00:09,  6.63it/s][A
+fold 1 greedy:   6%|▋         | 4/63 [00:00<00:08,  7.15it/s][A
+fold 1 greedy:   8%|▊         | 5/63 [00:00<00:08,  6.85it/s][A
+fold 1 greedy:  10%|▉         | 6/63 [00:00<00:08,  6.69it/s][A
+fold 1 greedy:  11%|█         | 7/63 [00:01<00:08,  6.58it/s][A
+fold 1 greedy:  13%|█▎        | 8/63 [00:01<00:07,  7.05it/s][A
+fold 1 greedy:  14%|█▍        | 9/63 [00:01<00:07,  7.42it/s][A
+fold 1 greedy:  16%|█▌        | 10/63 [00:01<00:06,  7.67it/s][A
+fold 1 greedy:  17%|█▋        | 11/63 [00:01<00:06,  7.87it/s][A
+fold 1 greedy:  19%|█▉        | 12/63 [00:01<00:06,  7.32it/s][A
+fold 1 greedy:  21%|██        | 13/63 [00:01<00:06,  7.60it/s][A
+fold 1 greedy:  22%|██▏       | 14/63 [00:01<00:06,  7.83it/s][A
+fold 1 greedy:  24%|██▍       | 15/63 [00:02<00:06,  7.96it/s][A
+fold 1 greedy:  25%|██▌       | 16/63 [00:02<00:05,  8.05it/s][A
+fold 1 greedy:  27%|██▋       | 17/63 [00:02<00:05,  8.15it/s][A
+fold 1 greedy:  29%|██▊       | 18/63 [00:02<00:05,  8.21it/s][A
+fold 1 greedy:  30%|███       | 19/63 [00:02<00:05,  7.57it/s][A
+fold 1 greedy:  32%|███▏      | 20/63 [00:02<00:05,  7.17it/s][A
+fold 1 greedy:  33%|███▎      | 21/63 [00:02<00:06,  6.90it/s][A
+fold 1 greedy:  35%|███▍      | 22/63 [00:03<00:06,  6.68it/s][A
+fold 1 greedy:  37%|███▋      | 23/63 [00:03<00:06,  6.34it/s][A
+fold 1 greedy:  38%|███▊      | 24/63 [00:03<00:06,  6.36it/s][A
+fold 1 greedy:  40%|███▉      | 25/63 [00:03<00:05,  6.37it/s][A
+fold 1 greedy:  41%|████▏     | 26/63 [00:03<00:05,  6.38it/s][A
+fold 1 greedy:  43%|████▎     | 27/63 [00:03<00:05,  6.38it/s][A
+fold 1 greedy:  44%|████▍     | 28/63 [00:03<00:05,  6.38it/s][A
+fold 1 greedy:  46%|████▌     | 29/63 [00:04<00:05,  6.37it/s][A
+fold 1 greedy:  48%|████▊     | 30/63 [00:04<00:05,  6.39it/s][A
+fold 1 greedy:  49%|████▉     | 31/63 [00:04<00:05,  6.20it/s][A
+fold 1 greedy:  51%|█████     | 32/63 [00:04<00:04,  6.25it/s][A
+fold 1 greedy:  52%|█████▏    | 33/63 [00:04<00:04,  6.30it/s][A
+fold 1 greedy:  54%|█████▍    | 34/63 [00:04<00:04,  6.32it/s][A
+fold 1 greedy:  56%|█████▌    | 35/63 [00:05<00:04,  6.34it/s][A
+fold 1 greedy:  57%|█████▋    | 36/63 [00:05<00:04,  6.35it/s][A
+fold 1 greedy:  59%|█████▊    | 37/63 [00:05<00:04,  6.37it/s][A
+fold 1 greedy:  60%|██████    | 38/63 [00:05<00:03,  6.37it/s][A
+fold 1 greedy:  62%|██████▏   | 39/63 [00:05<00:03,  6.38it/s][A
+fold 1 greedy:  63%|██████▎   | 40/63 [00:05<00:03,  6.87it/s][A
+fold 1 greedy:  65%|██████▌   | 41/63 [00:06<00:03,  6.62it/s][A
+fold 1 greedy:  67%|██████▋   | 42/63 [00:06<00:03,  6.57it/s][A
+fold 1 greedy:  68%|██████▊   | 43/63 [00:06<00:03,  6.53it/s][A
+fold 1 greedy:  70%|██████▉   | 44/63 [00:06<00:02,  6.50it/s][A
+fold 1 greedy:  71%|███████▏  | 45/63 [00:06<00:02,  6.49it/s][A
+fold 1 greedy:  73%|███████▎  | 46/63 [00:06<00:02,  6.47it/s][A
+fold 1 greedy:  75%|███████▍  | 47/63 [00:06<00:02,  6.97it/s][A
+fold 1 greedy:  76%|███████▌  | 48/63 [00:07<00:02,  6.81it/s][A
+fold 1 greedy:  78%|███████▊  | 49/63 [00:07<00:02,  6.70it/s][A
+fold 1 greedy:  79%|███████▉  | 50/63 [00:07<00:01,  6.63it/s][A
+fold 1 greedy:  81%|████████  | 51/63 [00:07<00:01,  6.57it/s][A
+fold 1 greedy:  83%|████████▎ | 52/63 [00:07<00:01,  6.52it/s][A
+fold 1 greedy:  84%|████████▍ | 53/63 [00:07<00:01,  6.50it/s][A
+fold 1 greedy:  86%|████████▌ | 54/63 [00:07<00:01,  6.48it/s][A
+fold 1 greedy:  87%|████████▋ | 55/63 [00:08<00:01,  6.48it/s][A
+fold 1 greedy:  89%|████████▉ | 56/63 [00:08<00:01,  6.46it/s][A
+fold 1 greedy:  90%|█████████ | 57/63 [00:08<00:00,  6.47it/s][A
+fold 1 greedy:  92%|█████████▏| 58/63 [00:08<00:00,  6.45it/s][A
+fold 1 greedy:  94%|█████████▎| 59/63 [00:08<00:00,  6.45it/s][A
+fold 1 greedy:  95%|█████████▌| 60/63 [00:08<00:00,  6.45it/s][A
+fold 1 greedy:  97%|█████████▋| 61/63 [00:09<00:00,  6.44it/s][A
+fold 1 greedy:  98%|█████████▊| 62/63 [00:09<00:00,  6.45it/s][A
+fold 1 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.96it/s][Afold 1 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.74it/s]
+ 40%|████      | 2/5 [00:23<00:34, 11.61s/it]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10629.63it/s]
+
+fold 2 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 2 greedy:   2%|▏         | 1/63 [00:00<00:07,  7.87it/s][A
+fold 2 greedy:   3%|▎         | 2/63 [00:00<00:08,  6.90it/s][A
+fold 2 greedy:   5%|▍         | 3/63 [00:00<00:08,  7.46it/s][A
+fold 2 greedy:   6%|▋         | 4/63 [00:00<00:07,  7.68it/s][A
+fold 2 greedy:   8%|▊         | 5/63 [00:00<00:08,  7.16it/s][A
+fold 2 greedy:  10%|▉         | 6/63 [00:00<00:08,  6.88it/s][A
+fold 2 greedy:  11%|█         | 7/63 [00:00<00:08,  6.70it/s][A
+fold 2 greedy:  13%|█▎        | 8/63 [00:01<00:07,  7.16it/s][A
+fold 2 greedy:  14%|█▍        | 9/63 [00:01<00:07,  6.91it/s][A
+fold 2 greedy:  16%|█▌        | 10/63 [00:01<00:07,  7.30it/s][A
+fold 2 greedy:  17%|█▋        | 11/63 [00:01<00:06,  7.60it/s][A
+fold 2 greedy:  19%|█▉        | 12/63 [00:01<00:06,  7.70it/s][A
+fold 2 greedy:  21%|██        | 13/63 [00:01<00:06,  7.24it/s][A
+fold 2 greedy:  22%|██▏       | 14/63 [00:01<00:06,  7.55it/s][A
+fold 2 greedy:  24%|██▍       | 15/63 [00:02<00:06,  7.75it/s][A
+fold 2 greedy:  25%|██▌       | 16/63 [00:02<00:05,  7.90it/s][A
+fold 2 greedy:  27%|██▋       | 17/63 [00:02<00:05,  8.03it/s][A
+fold 2 greedy:  29%|██▊       | 18/63 [00:02<00:05,  8.13it/s][A
+fold 2 greedy:  30%|███       | 19/63 [00:02<00:05,  7.52it/s][A
+fold 2 greedy:  32%|███▏      | 20/63 [00:02<00:06,  7.14it/s][A
+fold 2 greedy:  33%|███▎      | 21/63 [00:02<00:06,  6.88it/s][A
+fold 2 greedy:  35%|███▍      | 22/63 [00:03<00:06,  6.72it/s][A
+fold 2 greedy:  37%|███▋      | 23/63 [00:03<00:06,  6.38it/s][A
+fold 2 greedy:  38%|███▊      | 24/63 [00:03<00:06,  6.39it/s][A
+fold 2 greedy:  40%|███▉      | 25/63 [00:03<00:05,  6.40it/s][A
+fold 2 greedy:  41%|████▏     | 26/63 [00:03<00:05,  6.39it/s][A
+fold 2 greedy:  43%|████▎     | 27/63 [00:03<00:05,  6.37it/s][A
+fold 2 greedy:  44%|████▍     | 28/63 [00:03<00:05,  6.36it/s][A
+fold 2 greedy:  46%|████▌     | 29/63 [00:04<00:04,  6.82it/s][A
+fold 2 greedy:  48%|████▊     | 30/63 [00:04<00:04,  6.69it/s][A
+fold 2 greedy:  49%|████▉     | 31/63 [00:04<00:04,  6.88it/s][A
+fold 2 greedy:  51%|█████     | 32/63 [00:04<00:04,  6.73it/s][A
+fold 2 greedy:  52%|█████▏    | 33/63 [00:04<00:04,  6.65it/s][A
+fold 2 greedy:  54%|█████▍    | 34/63 [00:04<00:04,  6.58it/s][A
+fold 2 greedy:  56%|█████▌    | 35/63 [00:05<00:04,  6.53it/s][A
+fold 2 greedy:  57%|█████▋    | 36/63 [00:05<00:04,  6.49it/s][A
+fold 2 greedy:  59%|█████▊    | 37/63 [00:05<00:04,  6.48it/s][A
+fold 2 greedy:  60%|██████    | 38/63 [00:05<00:03,  6.44it/s][A
+fold 2 greedy:  62%|██████▏   | 39/63 [00:05<00:03,  6.39it/s][A
+fold 2 greedy:  63%|██████▎   | 40/63 [00:05<00:03,  6.87it/s][A
+fold 2 greedy:  65%|██████▌   | 41/63 [00:05<00:03,  6.62it/s][A
+fold 2 greedy:  67%|██████▋   | 42/63 [00:06<00:03,  6.56it/s][A
+fold 2 greedy:  68%|██████▊   | 43/63 [00:06<00:03,  6.53it/s][A
+fold 2 greedy:  70%|██████▉   | 44/63 [00:06<00:02,  6.49it/s][A
+fold 2 greedy:  71%|███████▏  | 45/63 [00:06<00:02,  6.47it/s][A
+fold 2 greedy:  73%|███████▎  | 46/63 [00:06<00:02,  6.46it/s][A
+fold 2 greedy:  75%|███████▍  | 47/63 [00:06<00:02,  6.95it/s][A
+fold 2 greedy:  76%|███████▌  | 48/63 [00:06<00:02,  6.79it/s][A
+fold 2 greedy:  78%|███████▊  | 49/63 [00:07<00:02,  6.67it/s][A
+fold 2 greedy:  79%|███████▉  | 50/63 [00:07<00:01,  6.56it/s][A
+fold 2 greedy:  81%|████████  | 51/63 [00:07<00:01,  6.50it/s][A
+fold 2 greedy:  83%|████████▎ | 52/63 [00:07<00:01,  6.46it/s][A
+fold 2 greedy:  84%|████████▍ | 53/63 [00:07<00:01,  6.46it/s][A
+fold 2 greedy:  86%|████████▌ | 54/63 [00:07<00:01,  6.45it/s][A
+fold 2 greedy:  87%|████████▋ | 55/63 [00:08<00:01,  6.44it/s][A
+fold 2 greedy:  89%|████████▉ | 56/63 [00:08<00:01,  6.92it/s][A
+fold 2 greedy:  90%|█████████ | 57/63 [00:08<00:00,  6.76it/s][A
+fold 2 greedy:  92%|█████████▏| 58/63 [00:08<00:00,  6.67it/s][A
+fold 2 greedy:  94%|█████████▎| 59/63 [00:08<00:00,  6.60it/s][A
+fold 2 greedy:  95%|█████████▌| 60/63 [00:08<00:00,  7.06it/s][A
+fold 2 greedy:  97%|█████████▋| 61/63 [00:08<00:00,  6.85it/s][A
+fold 2 greedy:  98%|█████████▊| 62/63 [00:09<00:00,  6.72it/s][A
+fold 2 greedy: 100%|██████████| 63/63 [00:09<00:00,  7.17it/s][Afold 2 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.84it/s]
+ 60%|██████    | 3/5 [00:34<00:22, 11.24s/it]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10756.62it/s]
+
+fold 3 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 3 greedy:   2%|▏         | 1/63 [00:00<00:10,  5.98it/s][A
+fold 3 greedy:   3%|▎         | 2/63 [00:00<00:09,  6.19it/s][A
+fold 3 greedy:   5%|▍         | 3/63 [00:00<00:09,  6.26it/s][A
+fold 3 greedy:   6%|▋         | 4/63 [00:00<00:09,  6.25it/s][A
+fold 3 greedy:   8%|▊         | 5/63 [00:00<00:09,  6.30it/s][A
+fold 3 greedy:  10%|▉         | 6/63 [00:00<00:08,  6.34it/s][A
+fold 3 greedy:  11%|█         | 7/63 [00:01<00:08,  6.35it/s][A
+fold 3 greedy:  13%|█▎        | 8/63 [00:01<00:07,  6.89it/s][A
+fold 3 greedy:  14%|█▍        | 9/63 [00:01<00:08,  6.73it/s][A
+fold 3 greedy:  16%|█▌        | 10/63 [00:01<00:07,  7.16it/s][A
+fold 3 greedy:  17%|█▋        | 11/63 [00:01<00:06,  7.48it/s][A
+fold 3 greedy:  19%|█▉        | 12/63 [00:01<00:07,  7.08it/s][A
+fold 3 greedy:  21%|██        | 13/63 [00:01<00:07,  6.81it/s][A
+fold 3 greedy:  22%|██▏       | 14/63 [00:02<00:06,  7.22it/s][A
+fold 3 greedy:  24%|██▍       | 15/63 [00:02<00:06,  7.52it/s][A
+fold 3 greedy:  25%|██▌       | 16/63 [00:02<00:06,  7.13it/s][A
+fold 3 greedy:  27%|██▋       | 17/63 [00:02<00:06,  7.46it/s][A
+fold 3 greedy:  29%|██▊       | 18/63 [00:02<00:05,  7.72it/s][A
+fold 3 greedy:  30%|███       | 19/63 [00:02<00:06,  7.27it/s][A
+fold 3 greedy:  32%|███▏      | 20/63 [00:02<00:06,  6.98it/s][A
+fold 3 greedy:  33%|███▎      | 21/63 [00:03<00:06,  6.78it/s][A
+fold 3 greedy:  35%|███▍      | 22/63 [00:03<00:06,  6.65it/s][A
+fold 3 greedy:  37%|███▋      | 23/63 [00:03<00:06,  6.32it/s][A
+fold 3 greedy:  38%|███▊      | 24/63 [00:03<00:06,  6.34it/s][A
+fold 3 greedy:  40%|███▉      | 25/63 [00:03<00:05,  6.36it/s][A
+fold 3 greedy:  41%|████▏     | 26/63 [00:03<00:05,  6.36it/s][A
+fold 3 greedy:  43%|████▎     | 27/63 [00:04<00:05,  6.37it/s][A
+fold 3 greedy:  44%|████▍     | 28/63 [00:04<00:05,  6.36it/s][A
+fold 3 greedy:  46%|████▌     | 29/63 [00:04<00:05,  6.36it/s][A
+fold 3 greedy:  48%|████▊     | 30/63 [00:04<00:05,  6.38it/s][A
+fold 3 greedy:  49%|████▉     | 31/63 [00:04<00:05,  6.19it/s][A
+fold 3 greedy:  51%|█████     | 32/63 [00:04<00:04,  6.25it/s][A
+fold 3 greedy:  52%|█████▏    | 33/63 [00:04<00:04,  6.30it/s][A
+fold 3 greedy:  54%|█████▍    | 34/63 [00:05<00:04,  6.33it/s][A
+fold 3 greedy:  56%|█████▌    | 35/63 [00:05<00:04,  6.35it/s][A
+fold 3 greedy:  57%|█████▋    | 36/63 [00:05<00:04,  6.31it/s][A
+fold 3 greedy:  59%|█████▊    | 37/63 [00:05<00:04,  6.33it/s][A
+fold 3 greedy:  60%|██████    | 38/63 [00:05<00:03,  6.34it/s][A
+fold 3 greedy:  62%|██████▏   | 39/63 [00:05<00:03,  6.36it/s][A
+fold 3 greedy:  63%|██████▎   | 40/63 [00:06<00:03,  6.36it/s][A
+fold 3 greedy:  65%|██████▌   | 41/63 [00:06<00:03,  6.27it/s][A
+fold 3 greedy:  67%|██████▋   | 42/63 [00:06<00:03,  6.33it/s][A
+fold 3 greedy:  68%|██████▊   | 43/63 [00:06<00:03,  6.38it/s][A
+fold 3 greedy:  70%|██████▉   | 44/63 [00:06<00:02,  6.39it/s][A
+fold 3 greedy:  71%|███████▏  | 45/63 [00:06<00:02,  6.42it/s][A
+fold 3 greedy:  73%|███████▎  | 46/63 [00:07<00:02,  6.43it/s][A
+fold 3 greedy:  75%|███████▍  | 47/63 [00:07<00:02,  6.45it/s][A
+fold 3 greedy:  76%|███████▌  | 48/63 [00:07<00:02,  6.45it/s][A
+fold 3 greedy:  78%|███████▊  | 49/63 [00:07<00:02,  6.45it/s][A
+fold 3 greedy:  79%|███████▉  | 50/63 [00:07<00:02,  6.46it/s][A
+fold 3 greedy:  81%|████████  | 51/63 [00:07<00:01,  6.45it/s][A
+fold 3 greedy:  83%|████████▎ | 52/63 [00:07<00:01,  6.45it/s][A
+fold 3 greedy:  84%|████████▍ | 53/63 [00:08<00:01,  6.46it/s][A
+fold 3 greedy:  86%|████████▌ | 54/63 [00:08<00:01,  6.46it/s][A
+fold 3 greedy:  87%|████████▋ | 55/63 [00:08<00:01,  6.46it/s][A
+fold 3 greedy:  89%|████████▉ | 56/63 [00:08<00:01,  6.45it/s][A
+fold 3 greedy:  90%|█████████ | 57/63 [00:08<00:00,  6.42it/s][A
+fold 3 greedy:  92%|█████████▏| 58/63 [00:08<00:00,  6.42it/s][A
+fold 3 greedy:  94%|█████████▎| 59/63 [00:09<00:00,  6.42it/s][A
+fold 3 greedy:  95%|█████████▌| 60/63 [00:09<00:00,  6.40it/s][A
+fold 3 greedy:  97%|█████████▋| 61/63 [00:09<00:00,  6.40it/s][A
+fold 3 greedy:  98%|█████████▊| 62/63 [00:09<00:00,  6.42it/s][A
+fold 3 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.93it/s][Afold 3 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.56it/s]
+ 80%|████████  | 4/5 [00:45<00:11, 11.28s/it]
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s][ALoading weights: 100%|██████████| 290/290 [00:00<00:00, 10723.34it/s]
+
+fold 4 greedy:   0%|          | 0/63 [00:00<?, ?it/s][A
+fold 4 greedy:   2%|▏         | 1/63 [00:00<00:10,  6.10it/s][A
+fold 4 greedy:   3%|▎         | 2/63 [00:00<00:09,  6.27it/s][A
+fold 4 greedy:   5%|▍         | 3/63 [00:00<00:09,  6.31it/s][A
+fold 4 greedy:   6%|▋         | 4/63 [00:00<00:09,  6.29it/s][A
+fold 4 greedy:   8%|▊         | 5/63 [00:00<00:09,  6.34it/s][A
+fold 4 greedy:  10%|▉         | 6/63 [00:00<00:08,  6.37it/s][A
+fold 4 greedy:  11%|█         | 7/63 [00:01<00:08,  6.37it/s][A
+fold 4 greedy:  13%|█▎        | 8/63 [00:01<00:07,  6.90it/s][A
+fold 4 greedy:  14%|█▍        | 9/63 [00:01<00:07,  6.75it/s][A
+fold 4 greedy:  16%|█▌        | 10/63 [00:01<00:07,  7.18it/s][A
+fold 4 greedy:  17%|█▋        | 11/63 [00:01<00:06,  7.52it/s][A
+fold 4 greedy:  19%|█▉        | 12/63 [00:01<00:07,  7.13it/s][A
+fold 4 greedy:  21%|██        | 13/63 [00:01<00:07,  6.90it/s][A
+fold 4 greedy:  22%|██▏       | 14/63 [00:02<00:06,  7.31it/s][A
+fold 4 greedy:  24%|██▍       | 15/63 [00:02<00:06,  7.60it/s][A
+fold 4 greedy:  25%|██▌       | 16/63 [00:02<00:06,  7.19it/s][A
+fold 4 greedy:  27%|██▋       | 17/63 [00:02<00:06,  7.51it/s][A
+fold 4 greedy:  29%|██▊       | 18/63 [00:02<00:05,  7.77it/s][A
+fold 4 greedy:  30%|███       | 19/63 [00:02<00:06,  7.31it/s][A
+fold 4 greedy:  32%|███▏      | 20/63 [00:02<00:06,  7.02it/s][A
+fold 4 greedy:  33%|███▎      | 21/63 [00:03<00:06,  6.81it/s][A
+fold 4 greedy:  35%|███▍      | 22/63 [00:03<00:06,  6.64it/s][A
+fold 4 greedy:  37%|███▋      | 23/63 [00:03<00:06,  6.33it/s][A
+fold 4 greedy:  38%|███▊      | 24/63 [00:03<00:06,  6.35it/s][A
+fold 4 greedy:  40%|███▉      | 25/63 [00:03<00:05,  6.37it/s][A
+fold 4 greedy:  41%|████▏     | 26/63 [00:03<00:05,  6.31it/s][A
+fold 4 greedy:  43%|████▎     | 27/63 [00:03<00:05,  6.34it/s][A
+fold 4 greedy:  44%|████▍     | 28/63 [00:04<00:05,  6.35it/s][A
+fold 4 greedy:  46%|████▌     | 29/63 [00:04<00:05,  6.35it/s][A
+fold 4 greedy:  48%|████▊     | 30/63 [00:04<00:05,  6.38it/s][A
+fold 4 greedy:  49%|████▉     | 31/63 [00:04<00:05,  6.19it/s][A
+fold 4 greedy:  51%|█████     | 32/63 [00:04<00:04,  6.24it/s][A
+fold 4 greedy:  52%|█████▏    | 33/63 [00:04<00:04,  6.28it/s][A
+fold 4 greedy:  54%|█████▍    | 34/63 [00:05<00:04,  6.31it/s][A
+fold 4 greedy:  56%|█████▌    | 35/63 [00:05<00:04,  6.33it/s][A
+fold 4 greedy:  57%|█████▋    | 36/63 [00:05<00:04,  6.35it/s][A
+fold 4 greedy:  59%|█████▊    | 37/63 [00:05<00:04,  6.37it/s][A
+fold 4 greedy:  60%|██████    | 38/63 [00:05<00:03,  6.37it/s][A
+fold 4 greedy:  62%|██████▏   | 39/63 [00:05<00:03,  6.38it/s][A
+fold 4 greedy:  63%|██████▎   | 40/63 [00:06<00:03,  6.38it/s][A
+fold 4 greedy:  65%|██████▌   | 41/63 [00:06<00:03,  6.28it/s][A
+fold 4 greedy:  67%|██████▋   | 42/63 [00:06<00:03,  6.31it/s][A
+fold 4 greedy:  68%|██████▊   | 43/63 [00:06<00:03,  6.32it/s][A
+fold 4 greedy:  70%|██████▉   | 44/63 [00:06<00:03,  6.33it/s][A
+fold 4 greedy:  71%|███████▏  | 45/63 [00:06<00:02,  6.35it/s][A
+fold 4 greedy:  73%|███████▎  | 46/63 [00:06<00:02,  6.37it/s][A
+fold 4 greedy:  75%|███████▍  | 47/63 [00:07<00:02,  6.39it/s][A
+fold 4 greedy:  76%|███████▌  | 48/63 [00:07<00:02,  6.39it/s][A
+fold 4 greedy:  78%|███████▊  | 49/63 [00:07<00:02,  6.39it/s][A
+fold 4 greedy:  79%|███████▉  | 50/63 [00:07<00:02,  6.41it/s][A
+fold 4 greedy:  81%|████████  | 51/63 [00:07<00:01,  6.40it/s][A
+fold 4 greedy:  83%|████████▎ | 52/63 [00:07<00:01,  6.39it/s][A
+fold 4 greedy:  84%|████████▍ | 53/63 [00:08<00:01,  6.37it/s][A
+fold 4 greedy:  86%|████████▌ | 54/63 [00:08<00:01,  6.38it/s][A
+fold 4 greedy:  87%|████████▋ | 55/63 [00:08<00:01,  6.40it/s][A
+fold 4 greedy:  89%|████████▉ | 56/63 [00:08<00:01,  6.37it/s][A
+fold 4 greedy:  90%|█████████ | 57/63 [00:08<00:00,  6.36it/s][A
+fold 4 greedy:  92%|█████████▏| 58/63 [00:08<00:00,  6.38it/s][A
+fold 4 greedy:  94%|█████████▎| 59/63 [00:09<00:00,  6.41it/s][A
+fold 4 greedy:  95%|█████████▌| 60/63 [00:09<00:00,  6.42it/s][A
+fold 4 greedy:  97%|█████████▋| 61/63 [00:09<00:00,  6.42it/s][A
+fold 4 greedy:  98%|█████████▊| 62/63 [00:09<00:00,  6.42it/s][A
+fold 4 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.94it/s][Afold 4 greedy: 100%|██████████| 63/63 [00:09<00:00,  6.55it/s]
+100%|██████████| 5/5 [00:56<00:00, 11.32s/it]100%|██████████| 5/5 [00:56<00:00, 11.39s/it]
