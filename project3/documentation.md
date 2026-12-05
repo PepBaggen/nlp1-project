@@ -82,18 +82,49 @@ Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 
 
 ## (2) Fine-tuning
 
-- Methode en waarom (intuïtief: waarom is dit goedkoper?):
-- Onderzochte hyperparameters, effect op resources en op accuracy, gekozen trade-off:
+### Methode: LoRA
+
+- **Wat:** het basismodel (Qwen2.5-0.5B-Instruct) blijft bevroren. Naast de attention-lagen (q, k, v, o) komen kleine extra matrices van lage rang *r*, en alleen die worden getraind.
+- **Waarom goedkoper:** je traint 0,05–0,9% van de parameters in plaats van 100%. Er zijn dus veel minder gradiënten en optimizer-states nodig, en een adapter is een paar MB in plaats van een heel model.
+- **Opzet:** 1 epoch, batch 64, lr 2e-4, 5 folds. Daarna 0-shot voorspellen met dezelfde prompt als in (1). Scripts: `project3/scripts/fine-tuning.sh` en `submit_sweep.sh`.
+- **Baseline:** r=8, alpha=16. Elke andere run verandert precies één ding.
+
+### Resultaten
+
+| Run | Wat anders | Trainbare params | Train-tijd/fold | Piek GPU | Accuracy |
+|---|---|---|---|---|---|
+| r2 | rang 2 | 270k (0,05%) | 38 s | 5,3 GiB | 0,457 ± 0,011 |
+| lr5e-5 | lagere learning rate | 1,08M (0,22%) | 38 s | 5,3 GiB | 0,477 ± 0,011 |
+| baseline | r=8 | 1,08M (0,22%) | 40 s | 5,3 GiB | 0,498 ± 0,006 |
+| r32 | rang 32 | 4,3M (0,87%) | 38 s | 5,4 GiB | 0,573 ± 0,008 |
+
+- Rang: hoe hoger, hoe beter (0,457 → 0,498 → 0,573). Het model heeft blijkbaar meer capaciteit nodig dan r=8 voor 7 emoties.
+- Learning rate: 5e-5 is te laag voor 1 epoch (−0,02 t.o.v. baseline).
+- Resources: train-tijd en GPU-geheugen blijven bijna gelijk. Het geheugen gaat vooral naar het bevroren model en de activaties, niet naar de adapter. Bij dit model kost een hogere rang dus bijna niets.
+- **Gekozen trade-off: r32.** Beste accuracy voor praktisch dezelfde kosten. r=64 is niet getest; misschien is er nog winst.
+- Let op: `fine_tuning.py` geeft `--seed` niet door aan de Trainer. Alle runs gebruiken dus seed 42, en de std komt alleen van de folds.
 
 ## (3) Vergelijkingen
 
-- LLM-varianten onderling (met onzekerheid: seeds, folds, std):
-- Tegen project 1 en 2:
-- Resources vs winst:
+| Aanpak | Accuracy (5 folds) |
+|---|---|
+| Qwen 0,5B 0-shot | 0,415 ± 0,012 |
+| Qwen 0,5B few-shot (4/emotie) | 0,465 ± 0,013 |
+| Llama 1B 0-shot | 0,471 ± 0,018 |
+| Qwen 0,5B + LoRA r8 | 0,498 ± 0,006 |
+| Qwen 0,5B + LoRA r32 | 0,573 ± 0,008 |
+| Project 1 | ~0,55 |
+| Project 2 GloVe embed-and-pool | 0,555 ± 0,020 |
+| Project 2 LSTM + fastText | 0,599 ± 0,021 |
+
+- **LLM-varianten onderling:** fine-tuning wint duidelijk van prompting (+0,11 t.o.v. few-shot). Few-shot en Llama 0-shot liggen binnen elkaars std.
+- **Tegen project 1 en 2:** alleen LoRA r32 haalt het niveau van project 1 en 2. Het beste LSTM uit project 2 blijft net beter (0,599 vs 0,573), al ligt het verschil binnen ongeveer 1 std van project 2.
+- **Resources vs winst:**
+  - Prompting vraagt geen training, maar het LLM (0,5–1B parameters) moet voor elke tekst draaien. Few-shot maakt elke prompt veel langer (28 voorbeelden), dus trager.
+  - LoRA kost ~40 s training per fold op een A100, plus hetzelfde grote model bij voorspellen.
+  - Het LSTM uit project 2 is veel kleiner en sneller en scoort minstens zo goed. Puur voor in-domain accuracy op ISEAR loont een LLM dus niet.
 
 ## (4) Wat kunnen LLMs wat eerdere modellen niet kunnen?
-
-- Domain shift (OOD-data: bron, keuze, kwaliteit):
 
 ### Domain shift: enISEAR
 
@@ -126,15 +157,90 @@ Llama is +0,056 beter dan Qwen met dezelfde 0-shot prompt, en dat geldt in alle 
   - per klasse
   - ook op de 797 teksten waar validators het met het label eens waren (`data/ood_enisear_meta.csv`)
   
-- **Resultaten:** (nog in te vullen)
+- **Resultaten** (accuracy; details in `project3/results/results_ood.txt`):
 
+| Aanpak | ISEAR | enISEAR raw | enISEAR clean | Op 797 "eens"-teksten (clean) |
+|---|---|---|---|---|
+| Qwen 0-shot | 0,415 | 0,292 | 0,315 | 0,319 |
+| Qwen few-shot (4/emotie) | 0,465 | 0,322 ± 0,017 | 0,362 ± 0,014 | 0,408 |
+| LoRA r32 | 0,573 | 0,428 ± 0,008 | 0,463 ± 0,017 | 0,536 |
 
-- Parafrases (methode, gecheckt?, effect):
-- Eigen stresstest (welke, waarom, hoe, resultaat):
+- Alle aanpakken dalen 0,10–0,15 op enISEAR. De volgorde blijft gelijk: LoRA > few-shot > 0-shot.
+- Het sjabloon weghalen (clean) helpt overal (+0,02 tot +0,04). Een deel van de daling komt dus door het "I felt ... when"-sjabloon, niet door de inhoud.
+- Op de teksten waar mensen het eens waren scoren de modellen hoger. Een deel van de "fouten" zit dus in de labelruis van enISEAR.
+- Het basismodel valt terug op één label: Qwen 0-shot raw voorspelt in 75% van de gevallen "shame" (echt: 14%). Few-shot schuift naar "sadness" (42%). LoRA is het best verdeeld.
+- Zwakke klassen: anger en disgust (F1 0,1–0,3). Joy gaat altijd goed (F1 ~0,85).
+- **Project 1 en 2 op enISEAR:** opnieuw getraind op dezelfde 5 folds (seed 0) en getest op heel enISEAR (`project3/utils/modal_old_models.py`, samenvatting in `project3/results/results_robustness.txt`). De in-domain scores komen overeen met project 1 en 2 (0,559 en 0,596), dus de modellen zijn goed nagebouwd.
+
+| Aanpak | ISEAR | enISEAR raw | enISEAR clean | Daling (clean) |
+|---|---|---|---|---|
+| Qwen 0-shot | 0,415 | 0,292 | 0,315 | −0,100 |
+| Qwen few-shot (4/emotie) | 0,465 | 0,322 | 0,362 | −0,103 |
+| LoRA r32 | 0,573 | 0,428 | 0,463 | −0,110 |
+| Project 1: MLP + BPE-indicator | 0,559 | 0,441 | 0,468 | −0,091 |
+| Project 2: LSTM + fastText | 0,596 | 0,519 | 0,522 | −0,074 |
+
+- **Conclusie domain shift:** de LLMs zijn hier niet robuuster. Het LSTM uit project 2 daalt het minst (−0,07) en scoort op enISEAR ruim beter dan LoRA (0,52 vs 0,46). Een klein LLM (0,5B) dat fine-getuned is, generaliseert dus niet beter naar nieuwe data dan een LSTM met goede pretrained embeddings.
+
+### Parafrases
+
+- **Methode:** DIPPER (T5-XXL, 11B) herschrijft 700 teksten uit fold 0 (100 per emotie), met lex 40, order 20 en top_p 0,75 (`project3/utils/paraphrase.py`, gedraaid op Modal via `modal_paraphrase.py`). Daarna voorspellen we op het origineel én op de parafrase, en vergelijken we per tekst.
+- **Gecheckt?** Steekproef met de hand. De meeste parafrases houden dezelfde gebeurtenis en emotie. Soms verandert DIPPER details of inhoud:
+  - *"insulting her"* → *"spitting on her"*
+  - *"Robert Blake Secondary School"* → *"Robert Blane College"*
+  - *"A few weeks ago"* erbij verzonnen
+
+  De emotie blijft in deze voorbeelden gelijk, maar niet elke parafrase is exact hetzelfde verhaal. Een deel van de daling kan dus door de parafrase zelf komen.
+- **Resultaten** (zelfde 700 teksten, fold 0):
+
+| Aanpak | Origineel | Parafrase | Verschil | Zelfde voorspelling | goed→fout / fout→goed |
+|---|---|---|---|---|---|
+| Qwen 0-shot | 0,386 | 0,366 | −0,020 | 73% | 57 / 43 |
+| Qwen few-shot (4/emotie) | 0,451 | 0,413 | −0,038 | 75% | 56 / 29 |
+| LoRA r32 | 0,564 | 0,530 | −0,034 | 76% | 63 / 39 |
+
+- 0-shot: kleine daling, niet significant (McNemar p ≈ 0,19).
+- Few-shot en LoRA: duidelijke daling, wel significant (few-shot p ≈ 0,005, LoRA p ≈ 0,02).
+- Bij alle drie verandert de voorspelling bij ongeveer 1 op de 4 teksten, terwijl de betekenis (bijna) gelijk blijft. De modellen zijn dus gevoelig voor de formulering. Fine-tuning maakt het model beter, maar niet stabieler.
+- **LoRA:** de adapter is opnieuw getraind op Modal (fold 0, r32, dezelfde instellingen), omdat de Snellius-adapters niet in de repo staan (`modal_lora_paraphrases.py`). Check: op heel fold 0 haalt hij 0,571, tegen 0,584 voor de Snellius-adapter, dus vergelijkbaar.
+
+### Eigen stresstest: emotiewoord gemaskeerd
+
+- **Welke:** in fold 0 van ISEAR vervangen we expliciete emotiewoorden door "..." (bv. *"I felt very guilty"* → *"I felt very ..."*). Dat gebeurt met een vaste lijst woordvormen per emotie (`angry, ashamed, guilty, afraid, happy, sad, disgusted`, …), in `project3/utils/make_stress_masked.py`.
+- **Waarom:** 312 van de 1203 teksten (26%) noemen hun emotie letterlijk. We willen weten of een model de situatie begrijpt of vooral het trefwoord leest. Dit is ook precies wat enISEAR doet, dus het verklaart (4) deels.
+- **Hoe:** alle vijf de aanpakken voorspellen op de gemaskeerde fold 0. We vergelijken op de 312 teksten die veranderd zijn, met dezelfde modellen als op het origineel. Trainingsdata zijn niet aangepast. Scripts: `modal_stress.py` (LLMs) en `modal_old_models.py` (project 1/2).
+- **Resultaat** (accuracy op de 312 teksten met een emotiewoord):
+
+| Aanpak | Origineel | Gemaskeerd | Verschil | Ter vergelijking: teksten zonder emotiewoord |
+|---|---|---|---|---|
+| Qwen 0-shot | 0,766 | 0,224 | −0,54 | 0,275 |
+| Qwen few-shot (4/emotie) | 0,869 | 0,266 | −0,60 | 0,321 |
+| LoRA r32 | 0,891 | 0,391 | −0,50 | 0,459 |
+| Project 1: MLP | 0,795 | 0,404 | −0,39 | 0,485 |
+| Project 2: LSTM | 0,814 | 0,420 | −0,39 | 0,497 |
+
+  Alle dalingen zijn significant (McNemar p < 0,001).
+
+- **Conclusie:**
+  - Alle modellen leunen sterk op het trefwoord. Teksten mét emotiewoord zijn makkelijk (0,77–0,89). Zonder dat woord zakt elk model ongeveer naar zijn niveau op "moeilijke" teksten, en de LLM-basismodellen zelfs daaronder.
+  - De LLMs leunen er het meest op: ze dalen 0,50–0,60, project 1/2 0,39. Een LLM begrijpt hier de situatie dus niet beter dan een BoW-model.
+  - Dit verklaart een deel van de daling op enISEAR, waar het emotiewoord altijd gemaskeerd is.
+
+### Antwoord op (4)
+
+Met deze kleine LLMs (0,5–1B) vinden we geen robuustheid die project 1 en 2 niet hebben:
+- Domain shift (enISEAR): het LSTM uit project 2 daalt het minst en scoort het best.
+- Parafrases: ongeveer 1 op de 4 voorspellingen slaat om, ook na fine-tuning.
+- Emotiewoord gemaskeerd: de LLMs leunen méér op het trefwoord dan de oude modellen.
+
+Het voordeel van een LLM is dat het zonder training al iets kan (0-shot 0,415). Om oude modellen te verslaan is het hier te klein.
 
 ## (5) Ideeën om (4) te verbeteren
 
-- Idee en onderbouwing:
+- Antwoord kiezen in plaats van vrij genereren: bereken voor elk van de 7 labels de kans dat het model dat woord zegt, en kies het hoogste. Dan geen ongeldige antwoorden meer, en je kunt corrigeren voor de voorkeur voor één label (zoals "shame" op enISEAR).
+- Trainen met parafrases: laat DIPPER ook de trainingsdata herschrijven en train LoRA op origineel + parafrase. Het model leert dan dat de formulering niet uitmaakt, wat moet helpen tegen de 25% omgeslagen voorspellingen.
+- Variatie in de trainingsdata: train met een deel teksten in sjabloon-vorm of met het emotiewoord weggehaald. Zo leunt het model minder op trefwoorden als "angry", die in enISEAR gemaskeerd zijn.
+- Groter model: Llama 1B was al +0,056 beter dan Qwen 0,5B in-domain. Een groter model met LoRA is waarschijnlijk ook robuuster.
 
 ## Extra mile (optioneel)
 
