@@ -7,7 +7,10 @@
 
 cd $HOME/nlp1-project/
 
-sbatch -J baseline project3/scripts/fine-tuning.sh baseline
-sbatch -J r2       project3/scripts/fine-tuning.sh r2     --r 2  --lora_alpha 4
-sbatch -J r32      project3/scripts/fine-tuning.sh r32    --r 32 --lora_alpha 64
-sbatch -J lr5e-5   project3/scripts/fine-tuning.sh lr5e-5 --learning_rate 5e-5
+# sbatch -J baseline project3/scripts/fine-tuning.sh baseline
+# sbatch -J r2       project3/scripts/fine-tuning.sh r2     --r 2  --lora_alpha 4
+# sbatch -J r32      project3/scripts/fine-tuning.sh r32    --r 32 --lora_alpha 64
+# sbatch -J lr5e-5   project3/scripts/fine-tuning.sh lr5e-5 --learning_rate 5e-5
+
+sbatch -J r64      project3/scripts/fine-tuning.sh r64    --r 64  --lora_alpha 128
+sbatch -J r128     project3/scripts/fine-tuning.sh r128   --r 128 --lora_alpha 256
