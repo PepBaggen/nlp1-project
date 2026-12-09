@@ -1,5 +1,5 @@
 Domain shift: ISEAR -> enISEAR (Troiano et al., 2019) — Qwen2.5-0.5B-Instruct
-Gegenereerd door summarize_results.py op 2026-12-04
+Gegenereerd door summarize_results.py op 2026-12-09
 
 enISEAR: 1001 teksten, 143 per emotie. raw = 'I felt ... when ...', clean = sjabloon aan het begin weggehaald.
 Few-shot voorbeelden komen uit de ISEAR-training van elke fold; LoRA: elke fold-adapter getest op heel enISEAR.
